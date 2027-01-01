@@ -6,7 +6,7 @@
 - [x] Design tokens, fonts, `site.ts`
 - [x] Waybar, Dock, Window components
 - [x] Routes and mobile layout
-- [ ] Deploy a first preview
+- [x] Deploy a first preview
 
 ## Week 2: content
 
