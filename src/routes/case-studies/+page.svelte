@@ -1,10 +1,57 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
+	import { formatContentDate } from '#lib/content/content.js';
 	import Window from '#lib/components/shell/Window.svelte';
+	import type { PageData } from './$types';
+
+	let { data }: { data: PageData } = $props();
+
+	const chipClass =
+		'rounded-full border border-border bg-raised px-2 py-0.5 font-mono text-[11px] text-muted';
 </script>
 
-<div class="grid gap-[var(--window-gap)]">
-	<Window title="case-studies" meta="workspace 3" id="case-studies-main">
-		<h1>Case Studies</h1>
-		<p>TODO: case studies land here in Week 2.</p>
-	</Window>
-</div>
+<h1 class="sr-only">Case Studies</h1>
+
+{#if data.caseStudies.length === 0}
+	<div class="grid gap-[var(--window-gap)]">
+		<Window title="case-studies" meta="workspace 3" id="case-studies-main" headingLevel={1}>
+			<h2>Nothing here yet</h2>
+			<p>TODO: case studies land here.</p>
+		</Window>
+	</div>
+{:else}
+	<div class="grid gap-[var(--window-gap)] md:grid-cols-2">
+		{#each data.caseStudies as study (study.slug)}
+			<Window
+				title={study.title}
+				meta={formatContentDate(study.date)}
+				id={`case-study-${study.slug}`}
+			>
+				<article class="group flex h-full flex-col gap-3">
+					<p>{study.summary}</p>
+					<p class="font-mono text-xs text-muted">
+						<span class="uppercase">Role</span> — {study.role}
+					</p>
+					{#if study.stack.length > 0}
+						<ul aria-label="Technologies" class="flex flex-wrap gap-1.5">
+							{#each study.stack as tech (tech)}
+								<li class={chipClass}>{tech}</li>
+							{/each}
+						</ul>
+					{/if}
+					<footer class="mt-auto flex flex-wrap items-center gap-x-3 border-t border-border pt-3">
+						<time class="font-mono text-xs text-muted" datetime={study.date}>
+							{formatContentDate(study.date)}
+						</time>
+						<a
+							href={resolve('/case-studies/[slug]', { slug: study.slug })}
+							class="ml-auto inline-flex h-11 items-center rounded-full px-2 font-mono text-sm text-accent underline underline-offset-4"
+						>
+							Open case study <span aria-hidden="true" class="ml-1">→</span>
+						</a>
+					</footer>
+				</article>
+			</Window>
+		{/each}
+	</div>
+{/if}
