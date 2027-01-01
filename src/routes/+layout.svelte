@@ -25,7 +25,7 @@
 	<main
 		id="main-content"
 		tabindex="-1"
-		class="mx-auto w-full max-w-6xl flex-1 px-3 pt-4 pb-32 sm:px-4 sm:pt-6"
+		class="mx-auto w-full max-w-6xl flex-1 px-3 pt-4 pb-24 sm:px-4 sm:pt-6"
 	>
 		{@render children()}
 	</main>
