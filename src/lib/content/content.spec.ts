@@ -29,11 +29,60 @@ describe('validateProjectFrontmatter', () => {
 			summary: 'Summary A',
 			date: '2027-01-02',
 			role: undefined,
+			media: undefined,
+			github: undefined,
+			liveUrl: undefined,
+			tags: [],
 			stack: ['TypeScript'],
 			links: [{ label: 'Live', href: 'https://example.com' }],
 			draft: false
 		});
 		expect('extra' in entry).toBe(false);
+	});
+
+	it('accepts media, github, liveUrl, and concept tags', () => {
+		const entry = validateProjectFrontmatter(
+			{
+				...validProject,
+				media: {
+					src: '/media/projects/a/demo.mp4',
+					alt: 'Demo of A',
+					orientation: 'portrait'
+				},
+				github: 'https://github.com/example/a',
+				liveUrl: 'https://a.example.com',
+				tags: ['offline-first', 'accessibility']
+			},
+			'test.md'
+		);
+
+		expect(entry.media).toEqual({
+			src: '/media/projects/a/demo.mp4',
+			alt: 'Demo of A',
+			orientation: 'portrait',
+			poster: undefined
+		});
+		expect(entry.github).toBe('https://github.com/example/a');
+		expect(entry.liveUrl).toBe('https://a.example.com');
+		expect(entry.tags).toEqual(['offline-first', 'accessibility']);
+	});
+
+	it('rejects bad media orientation and non-http github/live URLs', () => {
+		expect(() =>
+			validateProjectFrontmatter(
+				{
+					...validProject,
+					media: { src: '/media/a.mp4', alt: 'A', orientation: 'square' }
+				},
+				'test.md'
+			)
+		).toThrow(/orientation/);
+		expect(() =>
+			validateProjectFrontmatter({ ...validProject, github: 'ftp://example.com/a' }, 'test.md')
+		).toThrow(/github.*http/);
+		expect(() =>
+			validateProjectFrontmatter({ ...validProject, liveUrl: '/relative' }, 'test.md')
+		).toThrow(/liveUrl.*http/);
 	});
 
 	it('accepts an optional role', () => {

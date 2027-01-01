@@ -96,6 +96,7 @@
 	}
 
 	.window__body {
+		flex: 1;
 		min-width: 0;
 		padding: 1rem;
 		overflow-wrap: anywhere;

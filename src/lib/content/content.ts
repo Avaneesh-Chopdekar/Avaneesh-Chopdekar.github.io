@@ -15,8 +15,27 @@ export interface BaseFrontmatter {
 	draft: boolean;
 }
 
+export type MediaOrientation = 'landscape' | 'portrait';
+
+/**
+ * Preview media for a project. Put files under
+ * `static/media/projects/<slug>/` and reference them by root-relative path,
+ * e.g. `/media/projects/<slug>/demo.mp4` (or a `.gif`/`.webm`).
+ */
+export interface ProjectMedia {
+	src: string;
+	alt: string;
+	orientation: MediaOrientation;
+	poster?: string;
+}
+
 export interface ProjectFrontmatter extends BaseFrontmatter {
 	role?: string;
+	media?: ProjectMedia;
+	github?: string;
+	liveUrl?: string;
+	/** Concept tags (distinct from the `stack` of technologies). */
+	tags: string[];
 }
 
 export interface CaseStudyFrontmatter extends BaseFrontmatter {
@@ -141,19 +160,52 @@ function booleanField(record: Record<string, unknown>, key: string, context: str
 	return value;
 }
 
-function parseBaseFrontmatter(
-	metadata: unknown,
-	context: string,
-	roleRequired: boolean
-): BaseFrontmatter & { role?: string } {
+function webUrlField(
+	record: Record<string, unknown>,
+	key: string,
+	context: string
+): string | undefined {
+	const value = stringField(record, key, context, false);
+	if (value === undefined) return undefined;
+	try {
+		const url = new URL(value);
+		if (url.protocol !== 'https:' && url.protocol !== 'http:') throw new Error();
+	} catch {
+		fail(context, `"${key}" must be an http(s) URL`);
+	}
+	return value;
+}
+
+function mediaSrcField(value: string, key: string, context: string): string {
+	if (!value.startsWith('/') && !/^https:\/\//.test(value)) {
+		fail(context, `"${key}" must be a root-relative path or https URL`);
+	}
+	return value;
+}
+
+function mediaField(record: Record<string, unknown>, context: string): ProjectMedia | undefined {
+	if (record.media === undefined) return undefined;
+	const media = asRecord(record.media, `${context} media`);
+	const orientation = stringField(media, 'orientation', context, true);
+	if (orientation !== 'landscape' && orientation !== 'portrait') {
+		fail(context, '"media.orientation" must be "landscape" or "portrait"');
+	}
+	const poster = stringField(media, 'poster', context, false);
+	return {
+		src: mediaSrcField(stringField(media, 'src', context, true) as string, 'media.src', context),
+		alt: stringField(media, 'alt', context, true) as string,
+		orientation,
+		poster: poster === undefined ? undefined : mediaSrcField(poster, 'media.poster', context)
+	};
+}
+
+function parseBaseFrontmatter(metadata: unknown, context: string): BaseFrontmatter {
 	const record = asRecord(metadata, context);
-	const role = stringField(record, 'role', context, roleRequired);
 
 	return {
 		title: stringField(record, 'title', context, true) as string,
 		summary: stringField(record, 'summary', context, true) as string,
 		date: dateField(record, context),
-		role,
 		stack: stringArrayField(record, 'stack', context),
 		links: linksField(record, context),
 		draft: booleanField(record, 'draft', context)
@@ -161,15 +213,26 @@ function parseBaseFrontmatter(
 }
 
 export function validateProjectFrontmatter(metadata: unknown, context: string): ProjectFrontmatter {
-	return parseBaseFrontmatter(metadata, context, false);
+	const record = asRecord(metadata, context);
+	return {
+		...parseBaseFrontmatter(metadata, context),
+		role: stringField(record, 'role', context, false),
+		media: mediaField(record, context),
+		github: webUrlField(record, 'github', context),
+		liveUrl: webUrlField(record, 'liveUrl', context),
+		tags: stringArrayField(record, 'tags', context)
+	};
 }
 
 export function validateCaseStudyFrontmatter(
 	metadata: unknown,
 	context: string
 ): CaseStudyFrontmatter {
-	const parsed = parseBaseFrontmatter(metadata, context, true);
-	return { ...parsed, role: parsed.role as string };
+	const record = asRecord(metadata, context);
+	return {
+		...parseBaseFrontmatter(metadata, context),
+		role: stringField(record, 'role', context, true) as string
+	};
 }
 
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
