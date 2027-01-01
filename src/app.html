@@ -29,8 +29,8 @@
 			})();
 		</script>
 		<style>
-			/* Critical lockscreen styles: must cover the page from first paint,
-			   before the component stylesheet loads. Mirrors Lockscreen.svelte. */
+			/* The lockscreen is static HTML + inline script/style in this file so it
+			   paints correctly (with the real time) before any JS/CSS bundle loads. */
 			.lockscreen-overlay {
 				display: none;
 				position: fixed;
@@ -44,9 +44,57 @@
 				background: color-mix(in srgb, var(--bg-bar, #11111b) 92%, transparent);
 				backdrop-filter: blur(12px);
 				cursor: pointer;
+				font-family: var(--font-display, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+				color: var(--text-primary, #cdd6f4);
 			}
 			html[data-lockscreen='pending'] body .lockscreen-overlay {
 				display: flex;
+			}
+			.lockscreen-inner {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 0.5rem;
+				text-align: center;
+			}
+			.lockscreen-inner p {
+				margin: 0;
+			}
+			.lockscreen-eyebrow {
+				font-size: 0.75rem;
+				letter-spacing: 0.2em;
+				text-transform: uppercase;
+				color: var(--text-secondary, #a6adc8);
+			}
+			.lockscreen-time {
+				font-size: clamp(3rem, 12vw, 3.75rem);
+				font-weight: 600;
+				line-height: 1.1;
+				font-variant-numeric: tabular-nums;
+			}
+			.lockscreen-date {
+				font-size: 0.875rem;
+				color: var(--text-secondary, #a6adc8);
+			}
+			.lockscreen-dots {
+				margin-top: 1rem;
+				font-size: 1.5rem;
+				line-height: 1;
+				color: var(--accent, #cba6f7);
+			}
+			.lockscreen-dots span {
+				opacity: 0;
+				animation: lockscreen-dot-in 150ms ease-out forwards;
+			}
+			@keyframes lockscreen-dot-in {
+				to {
+					opacity: 1;
+				}
+			}
+			.lockscreen-hint {
+				margin-top: 0.5rem;
+				font-size: 0.75rem;
+				color: var(--text-secondary, #a6adc8);
 			}
 			@media (prefers-reduced-motion: reduce) {
 				.lockscreen-overlay {
@@ -57,6 +105,65 @@
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
+		<div id="lockscreen" class="lockscreen-overlay" aria-hidden="true">
+			<div class="lockscreen-inner">
+				<p class="lockscreen-eyebrow">~/home</p>
+				<p class="lockscreen-time" id="lockscreen-time">--:--</p>
+				<p class="lockscreen-date" id="lockscreen-date"></p>
+				<p class="lockscreen-dots" aria-hidden="true">
+					<span style="animation-delay: 0ms">•</span><span style="animation-delay: 250ms">•</span
+					><span style="animation-delay: 500ms">•</span><span style="animation-delay: 750ms">•</span
+					><span style="animation-delay: 1000ms">•</span
+					><span style="animation-delay: 1250ms">•</span
+					><span style="animation-delay: 1500ms">•</span
+					><span style="animation-delay: 1750ms">•</span>
+				</p>
+				<p class="lockscreen-hint">Click, tap, or press any key</p>
+			</div>
+		</div>
+		<script>
+			(function () {
+				var el = document.getElementById('lockscreen');
+				if (!el) return;
+				if (document.documentElement.dataset.lockscreen !== 'pending') {
+					el.remove();
+					return;
+				}
+				try {
+					window.sessionStorage.setItem('portfolio-lockscreen-seen', '1');
+				} catch (e) {}
+				var now = new Date();
+				var timeEl = document.getElementById('lockscreen-time');
+				var dateEl = document.getElementById('lockscreen-date');
+				if (timeEl) {
+					timeEl.textContent = now.toLocaleTimeString([], {
+						hour: '2-digit',
+						minute: '2-digit',
+						hour12: false
+					});
+				}
+				if (dateEl) {
+					dateEl.textContent = now.toLocaleDateString([], {
+						weekday: 'long',
+						day: 'numeric',
+						month: 'long'
+					});
+				}
+				var done = false;
+				var timer;
+				function dismiss() {
+					if (done) return;
+					done = true;
+					clearTimeout(timer);
+					window.removeEventListener('keydown', dismiss);
+					document.documentElement.removeAttribute('data-lockscreen');
+					el.remove();
+				}
+				el.addEventListener('pointerdown', dismiss);
+				window.addEventListener('keydown', dismiss);
+				timer = setTimeout(dismiss, 2800);
+			})();
+		</script>
 		<div style="display: contents">%sveltekit.body%</div>
 	</body>
 </html>
