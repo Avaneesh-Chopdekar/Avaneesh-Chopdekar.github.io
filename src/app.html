@@ -127,6 +127,25 @@
 				font-size: 0.75rem;
 				color: var(--text-secondary, #a6adc8);
 			}
+			/* Unlock exit: whole overlay fades, card lifts and scales away. */
+			.lockscreen-overlay.is-leaving {
+				pointer-events: none;
+				animation: lockscreen-fade-out 220ms ease-in forwards;
+			}
+			.lockscreen-overlay.is-leaving .lockscreen-inner {
+				animation: lockscreen-unlock-out 240ms cubic-bezier(0.4, 0, 1, 1) forwards;
+			}
+			@keyframes lockscreen-fade-out {
+				to {
+					opacity: 0;
+				}
+			}
+			@keyframes lockscreen-unlock-out {
+				to {
+					opacity: 0;
+					transform: translateY(-10px) scale(0.98);
+				}
+			}
 			@media (prefers-reduced-motion: reduce) {
 				.lockscreen-overlay {
 					display: none !important;
@@ -185,15 +204,21 @@
 				}
 				var done = false;
 				var timer;
+				var EXIT_MS = 240;
 				function dismiss(event) {
 					if (done) return;
 					done = true;
 					clearTimeout(timer);
 					window.removeEventListener('keydown', onKeyDown);
-					document.documentElement.removeAttribute('data-lockscreen');
-					el.remove();
 					// A key used to skip must not also fire a workspace shortcut.
 					if (event && event.type === 'keydown') event.stopImmediatePropagation();
+					// Keep data-lockscreen="pending" until the exit animation ends,
+					// otherwise the display:flex rule disappears immediately.
+					el.classList.add('is-leaving');
+					setTimeout(function () {
+						document.documentElement.removeAttribute('data-lockscreen');
+						el.remove();
+					}, EXIT_MS);
 				}
 				function onKeyDown(event) {
 					dismiss(event);
