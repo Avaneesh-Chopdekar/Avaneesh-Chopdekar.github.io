@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { site, workspaces } from '#lib/config/site.js';
 
 	type BatteryManagerLike = EventTarget & {
@@ -30,6 +30,7 @@
 	let indicatorWidth = $state(0);
 	let indicatorHeight = $state(0);
 	let indicatorReady = $state(false);
+	let selectedWorkspaceId = $state<string | null>(null);
 
 	onMount(() => {
 		let cancelled = false;
@@ -47,6 +48,17 @@
 		requestAnimationFrame(() => updateWorkspaceIndicator());
 		window.addEventListener('resize', updateWorkspaceIndicator);
 		void document.fonts?.ready.then(() => updateWorkspaceIndicator());
+
+		// Releasing outside a workspace cancels the optimistic highlight; a genuine
+		// click on a workspace link keeps it (see the link handlers below).
+		const clearOptimisticHighlight = (event: PointerEvent) => {
+			const target = event.target as Element | null;
+			if (selectedWorkspaceId && !target?.closest?.('[data-workspace-id]')) {
+				selectedWorkspaceId = null;
+			}
+		};
+		window.addEventListener('pointerup', clearOptimisticHighlight);
+		window.addEventListener('pointercancel', clearOptimisticHighlight);
 
 		const nav = navigator as unknown as NavigatorExtras;
 		const updateWifi = () => {
@@ -89,6 +101,8 @@
 			clearInterval(interval);
 			resizeObserver.disconnect();
 			window.removeEventListener('resize', updateWorkspaceIndicator);
+			window.removeEventListener('pointerup', clearOptimisticHighlight);
+			window.removeEventListener('pointercancel', clearOptimisticHighlight);
 			window.removeEventListener('online', updateWifi);
 			window.removeEventListener('offline', updateWifi);
 			nav.connection?.removeEventListener('change', updateWifi);
@@ -109,6 +123,12 @@
 
 	const isActiveWorkspace = (id: string) => activeWorkspace?.id === id;
 
+	// Optimistic highlight: set on press/click so the destination text turns dark
+	// at the same moment the pill starts travelling, not after navigation ends.
+	const highlightedWorkspaceId = $derived(selectedWorkspaceId ?? activeWorkspace?.id);
+
+	const isHighlightedWorkspace = (id: string) => highlightedWorkspaceId === id;
+
 	const barTitle = $derived(
 		!activeWorkspace || activeWorkspace.id === 'home' ? site.name : activeWorkspace.label
 	);
@@ -116,9 +136,9 @@
 	const shortTitle = $derived(activeWorkspace?.id === 'home' ? site.name.split(' ')[0] : barTitle);
 
 	function updateWorkspaceIndicator() {
-		if (!navElement || !activeWorkspace) return;
+		if (!navElement || !highlightedWorkspaceId) return;
 		const activeLink = navElement.querySelector<HTMLElement>(
-			`[data-workspace-id="${activeWorkspace.id}"]`
+			`[data-workspace-id="${highlightedWorkspaceId}"]`
 		);
 		if (!activeLink) return;
 		indicatorX = activeLink.offsetLeft;
@@ -129,9 +149,18 @@
 	}
 
 	$effect(() => {
-		void activeWorkspace?.id;
+		void highlightedWorkspaceId;
 		const frame = requestAnimationFrame(() => updateWorkspaceIndicator());
 		return () => cancelAnimationFrame(frame);
+	});
+
+	// Drop the optimistic highlight once the real page catches up (or changes by
+	// other means, e.g. browser Back), so it never goes stale.
+	$effect(() => {
+		const currentId = activeWorkspace?.id;
+		if (currentId && untrack(() => selectedWorkspaceId) !== currentId) {
+			selectedWorkspaceId = null;
+		}
 	});
 
 	const dateLabel = $derived(
@@ -207,11 +236,13 @@
 					data-workspace-id={workspace.id}
 					aria-label={workspace.label}
 					aria-current={isActiveWorkspace(workspace.id) ? 'page' : undefined}
-					class="relative z-10 inline-flex h-8 min-w-8 items-center justify-center gap-1.5 rounded-full px-2 text-xs hover:text-foreground sm:h-9 sm:min-w-9 sm:px-2.5 sm:text-sm {isActiveWorkspace(
+					class="relative z-10 inline-flex h-8 min-w-8 items-center justify-center gap-1.5 rounded-full px-2 text-xs hover:text-foreground active:text-accent-foreground sm:h-9 sm:min-w-9 sm:px-2.5 sm:text-sm {isHighlightedWorkspace(
 						workspace.id
 					)
 						? 'font-semibold text-accent-foreground'
 						: 'text-muted'}"
+					onpointerdown={() => (selectedWorkspaceId = workspace.id)}
+					onclick={() => (selectedWorkspaceId = workspace.id)}
 				>
 					<span aria-hidden="true" class="tabular-nums">{workspace.shortcut}</span>
 					<span aria-hidden="true" class="hidden lg:inline">{workspace.label}</span>
