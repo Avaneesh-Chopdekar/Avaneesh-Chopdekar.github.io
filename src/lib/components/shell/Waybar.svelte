@@ -307,7 +307,7 @@
 				datetime={now?.toISOString()}
 				title={now?.toLocaleString([], { dateStyle: 'full', timeStyle: 'medium' })}
 			>
-				<span class="hidden md:inline">{dateLabel} · </span>{timeLabel}
+				<span class="hidden md:inline">{dateLabel}</span> · {timeLabel}
 			</time>
 		</div>
 	</div>
