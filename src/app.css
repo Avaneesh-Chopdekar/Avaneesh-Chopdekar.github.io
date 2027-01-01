@@ -1,1 +1,175 @@
 @import 'tailwindcss';
+
+@font-face {
+	font-family: 'Inter Variable';
+	src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'JetBrains Mono Variable';
+	src: url('/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+	font-weight: 100 800;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+	color-scheme: dark;
+
+	/* Catppuccin Mocha palette */
+	--ctp-rosewater: #f5e0dc;
+	--ctp-flamingo: #f2cdcd;
+	--ctp-pink: #f5c2e7;
+	--ctp-mauve: #cba6f7;
+	--ctp-red: #f38ba8;
+	--ctp-maroon: #eba0ac;
+	--ctp-peach: #fab387;
+	--ctp-yellow: #f9e2af;
+	--ctp-green: #a6e3a1;
+	--ctp-teal: #94e2d5;
+	--ctp-sky: #89dceb;
+	--ctp-sapphire: #74c7ec;
+	--ctp-blue: #89b4fa;
+	--ctp-lavender: #b4befe;
+	--ctp-text: #cdd6f4;
+	--ctp-subtext1: #bac2de;
+	--ctp-subtext0: #a6adc8;
+	--ctp-overlay2: #9399b2;
+	--ctp-overlay1: #7f849c;
+	--ctp-overlay0: #6c7086;
+	--ctp-surface2: #585b70;
+	--ctp-surface1: #45475a;
+	--ctp-surface0: #313244;
+	--ctp-base: #1e1e2e;
+	--ctp-mantle: #181825;
+	--ctp-crust: #11111b;
+
+	/* Semantic tokens (single accent: mauve) */
+	--bg: var(--ctp-base);
+	--bg-raised: var(--ctp-surface0);
+	--bg-window: var(--ctp-mantle);
+	--bg-bar: var(--ctp-crust);
+	--text-primary: var(--ctp-text);
+	--text-secondary: var(--ctp-subtext0);
+	/* Large/decorative text only; use --text-secondary for small text. */
+	--text-faint: var(--ctp-overlay1);
+	--accent: var(--ctp-mauve);
+	--accent-foreground: var(--ctp-crust);
+	--border: var(--ctp-surface1);
+	--border-strong: var(--ctp-surface2);
+	--hover: var(--ctp-surface0);
+	--active: var(--ctp-surface1);
+	--success: var(--ctp-green);
+	--warning: var(--ctp-yellow);
+	--danger: var(--ctp-red);
+	--focus-ring: var(--ctp-mauve);
+	--focus-width: 2px;
+	--focus-offset: 2px;
+
+	/* Fonts: readable sans for prose, monospace for chrome/headings */
+	--font-body: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--font-display:
+		'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+	/* Shell geometry and motion (transform/opacity only when animated) */
+	--window-gap: 1rem;
+	--window-radius: 0.75rem;
+	--window-shadow: 0 12px 32px rgb(0 0 0 / 45%);
+	--motion-window: 200ms;
+	--ease-window: ease-out;
+	--touch-target: 44px;
+	--z-bar: 40;
+	--z-dock: 50;
+	--z-lockscreen: 100;
+	--z-toast: 110;
+}
+
+@media (width < 768px) {
+	:root {
+		--window-gap: 0.75rem;
+	}
+}
+
+@theme inline {
+	--font-sans: var(--font-body);
+	--font-mono: var(--font-display);
+
+	--color-rosewater: var(--ctp-rosewater);
+	--color-flamingo: var(--ctp-flamingo);
+	--color-pink: var(--ctp-pink);
+	--color-mauve: var(--ctp-mauve);
+	--color-red: var(--ctp-red);
+	--color-maroon: var(--ctp-maroon);
+	--color-peach: var(--ctp-peach);
+	--color-yellow: var(--ctp-yellow);
+	--color-green: var(--ctp-green);
+	--color-teal: var(--ctp-teal);
+	--color-sky: var(--ctp-sky);
+	--color-sapphire: var(--ctp-sapphire);
+	--color-blue: var(--ctp-blue);
+	--color-lavender: var(--ctp-lavender);
+	--color-ctp-text: var(--ctp-text);
+	--color-subtext1: var(--ctp-subtext1);
+	--color-subtext0: var(--ctp-subtext0);
+	--color-overlay2: var(--ctp-overlay2);
+	--color-overlay1: var(--ctp-overlay1);
+	--color-overlay0: var(--ctp-overlay0);
+	--color-surface2: var(--ctp-surface2);
+	--color-surface1: var(--ctp-surface1);
+	--color-surface0: var(--ctp-surface0);
+	--color-base: var(--ctp-base);
+	--color-mantle: var(--ctp-mantle);
+	--color-crust: var(--ctp-crust);
+
+	--color-bg: var(--bg);
+	--color-raised: var(--bg-raised);
+	--color-window: var(--bg-window);
+	--color-bar: var(--bg-bar);
+	--color-foreground: var(--text-primary);
+	--color-muted: var(--text-secondary);
+	--color-faint: var(--text-faint);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-border: var(--border);
+	--color-border-strong: var(--border-strong);
+	--color-hover: var(--hover);
+	--color-active: var(--active);
+	--color-success: var(--success);
+	--color-warning: var(--warning);
+	--color-danger: var(--danger);
+
+	--radius-window: var(--window-radius);
+	--shadow-window: var(--window-shadow);
+}
+
+@layer base {
+	body {
+		background: var(--bg);
+		color: var(--text-primary);
+		font-family: var(--font-body);
+		line-height: 1.5;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: var(--font-display);
+		line-height: 1.2;
+	}
+
+	::selection {
+		background: var(--accent);
+		color: var(--accent-foreground);
+	}
+
+	:focus-visible {
+		outline: var(--focus-width) solid var(--focus-ring);
+		outline-offset: var(--focus-offset);
+	}
+}

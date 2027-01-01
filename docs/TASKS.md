@@ -3,7 +3,7 @@
 ## Week 1: foundation
 
 - [x] Scaffold SvelteKit, TypeScript, Tailwind, ESLint, Prettier, Vitest, adapter-static
-- [ ] Design tokens, fonts, `site.ts`
+- [x] Design tokens, fonts, `site.ts`
 - [ ] Waybar, Dock, Window components
 - [ ] Routes and mobile layout
 - [ ] Deploy a first preview
