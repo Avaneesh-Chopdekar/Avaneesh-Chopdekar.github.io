@@ -2,7 +2,8 @@
 	import { onMount } from 'svelte';
 
 	const SESSION_KEY = 'portfolio-lockscreen-seen';
-	const DURATION_MS = 1500;
+	const DURATION_MS = 2800;
+	const dotDelays = [0, 250, 500, 750, 1000, 1250, 1500, 1750];
 
 	let dismissed = $state(false);
 	let timeLabel = $state('--:--');
@@ -54,11 +55,7 @@
 			</p>
 			<p class="font-mono text-sm text-muted">{dateLabel}</p>
 			<p class="lockscreen-dots mt-4 font-mono text-2xl text-accent" aria-hidden="true">
-				<span style="animation-delay: 0ms">•</span><span style="animation-delay: 350ms">
-					•
-				</span><span style="animation-delay: 700ms">•</span><span style="animation-delay: 1050ms">
-					•
-				</span>
+				{#each dotDelays as delay (delay)}<span style="animation-delay: {delay}ms">•</span>{/each}
 			</p>
 			<p class="mt-2 font-mono text-xs text-muted">Click, tap, or press any key</p>
 		</div>

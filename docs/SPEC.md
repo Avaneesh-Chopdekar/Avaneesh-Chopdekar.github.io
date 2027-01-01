@@ -19,7 +19,8 @@ Fast, real website first; Hyprland styling second.
 
 ## Lockscreen
 
-- Overlay on top of the rendered page, about 1.5s total, auto-typed dots (no real input field).
+- Overlay on top of the rendered page from first paint, about 3s total, auto-typed dots (8+, no real
+  input field).
 - Shown once per session (sessionStorage), on `/` only.
 - Skippable by click, tap or any key.
 - Not shown without JS or with reduced motion. Hidden by default; an inline script in `app.html` enables it before first paint.

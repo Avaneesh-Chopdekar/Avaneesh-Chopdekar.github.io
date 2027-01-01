@@ -29,10 +29,23 @@
 			})();
 		</script>
 		<style>
+			/* Critical lockscreen styles: must cover the page from first paint,
+			   before the component stylesheet loads. Mirrors Lockscreen.svelte. */
 			.lockscreen-overlay {
 				display: none;
+				position: fixed;
+				inset: 0;
+				z-index: 100;
+				z-index: var(--z-lockscreen, 100);
+				align-items: center;
+				justify-content: center;
+				padding: 1rem;
+				background: #11111b;
+				background: color-mix(in srgb, var(--bg-bar, #11111b) 92%, transparent);
+				backdrop-filter: blur(12px);
+				cursor: pointer;
 			}
-			html[data-lockscreen='pending'] .lockscreen-overlay {
+			html[data-lockscreen='pending'] body .lockscreen-overlay {
 				display: flex;
 			}
 			@media (prefers-reduced-motion: reduce) {
