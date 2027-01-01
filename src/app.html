@@ -29,6 +29,11 @@
 			})();
 		</script>
 		<style>
+			/* Opaque base so the browser never paints a white frame before the bundle CSS. */
+			html,
+			body {
+				background: #1e1e2e;
+			}
 			/* The lockscreen is static HTML + inline script/style in this file so it
 			   paints correctly (with the real time) before any JS/CSS bundle loads. */
 			.lockscreen-overlay {
@@ -151,16 +156,21 @@
 				}
 				var done = false;
 				var timer;
-				function dismiss() {
+				function dismiss(event) {
 					if (done) return;
 					done = true;
 					clearTimeout(timer);
-					window.removeEventListener('keydown', dismiss);
+					window.removeEventListener('keydown', onKeyDown);
 					document.documentElement.removeAttribute('data-lockscreen');
 					el.remove();
+					// A key used to skip must not also fire a workspace shortcut.
+					if (event && event.type === 'keydown') event.stopImmediatePropagation();
+				}
+				function onKeyDown(event) {
+					dismiss(event);
 				}
 				el.addEventListener('pointerdown', dismiss);
-				window.addEventListener('keydown', dismiss);
+				window.addEventListener('keydown', onKeyDown);
 				timer = setTimeout(dismiss, 2800);
 			})();
 		</script>
