@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { formatContentDate } from '#lib/content/content.js';
-	import ProjectMedia from '#lib/components/content/ProjectMedia.svelte';
+	import ContentMedia from '#lib/components/content/ContentMedia.svelte';
 	import Window from '#lib/components/shell/Window.svelte';
 	import type { PageData } from './$types';
 
@@ -64,7 +64,7 @@
 				id={`project-${project.slug}`}
 			>
 				<article class="group flex h-full flex-col gap-3">
-					<ProjectMedia media={project.media} title={project.title} variant="list" />
+					<ContentMedia media={project.media} title={project.title} variant="list" />
 
 					<p>{project.summary}</p>
 

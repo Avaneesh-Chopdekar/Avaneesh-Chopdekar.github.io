@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { formatContentDate } from '#lib/content/content.js';
 	import ContentBody from '#lib/components/content/ContentBody.svelte';
-	import ProjectMedia from '#lib/components/content/ProjectMedia.svelte';
+	import ContentMedia from '#lib/components/content/ContentMedia.svelte';
 	import Window from '#lib/components/shell/Window.svelte';
 	import type { PageData } from './$types';
 
@@ -61,7 +61,7 @@
 		<p class="text-lg">{project.summary}</p>
 
 		<div class="mt-4">
-			<ProjectMedia media={project.media} title={project.title} variant="detail" />
+			<ContentMedia media={project.media} title={project.title} variant="detail" />
 		</div>
 
 		{#if project.liveUrl || project.github}

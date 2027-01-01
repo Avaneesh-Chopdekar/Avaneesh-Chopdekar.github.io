@@ -18,16 +18,20 @@ export interface BaseFrontmatter {
 export type MediaOrientation = 'landscape' | 'portrait';
 
 /**
- * Preview media for a project. Put files under
- * `static/media/projects/<slug>/` and reference them by root-relative path,
- * e.g. `/media/projects/<slug>/demo.mp4` (or a `.gif`/`.webm`).
+ * Preview media for a project or case study. Put files under
+ * `static/media/projects/<slug>/` or `static/media/case-studies/<slug>/` and
+ * reference them by root-relative path, e.g. `/media/projects/<slug>/demo.mp4`
+ * (or a `.gif`/`.webm`/image).
  */
-export interface ProjectMedia {
+export interface ContentMedia {
 	src: string;
 	alt: string;
 	orientation: MediaOrientation;
 	poster?: string;
 }
+
+export type ProjectMedia = ContentMedia;
+export type CaseStudyMedia = ContentMedia;
 
 export interface ProjectFrontmatter extends BaseFrontmatter {
 	role?: string;
@@ -40,6 +44,7 @@ export interface ProjectFrontmatter extends BaseFrontmatter {
 
 export interface CaseStudyFrontmatter extends BaseFrontmatter {
 	role: string;
+	media?: CaseStudyMedia;
 }
 
 export type ContentEntry<TFrontmatter> = TFrontmatter & {
@@ -183,7 +188,7 @@ function mediaSrcField(value: string, key: string, context: string): string {
 	return value;
 }
 
-function mediaField(record: Record<string, unknown>, context: string): ProjectMedia | undefined {
+function mediaField(record: Record<string, unknown>, context: string): ContentMedia | undefined {
 	if (record.media === undefined) return undefined;
 	const media = asRecord(record.media, `${context} media`);
 	const orientation = stringField(media, 'orientation', context, true);
@@ -231,7 +236,8 @@ export function validateCaseStudyFrontmatter(
 	const record = asRecord(metadata, context);
 	return {
 		...parseBaseFrontmatter(metadata, context),
-		role: stringField(record, 'role', context, true) as string
+		role: stringField(record, 'role', context, true) as string,
+		media: mediaField(record, context)
 	};
 }
 

@@ -5,6 +5,11 @@ date: 2027-01-01
 role: 'TODO: your role'
 stack: []
 links: []
+# Featured image/GIF/video: drop the file in static/media/case-studies/todo-case-study/
+# media:
+#   src: /media/case-studies/todo-case-study/diagram.png
+#   alt: 'TODO: describe what the image shows'
+#   orientation: landscape # or portrait
 draft: false
 ---
 

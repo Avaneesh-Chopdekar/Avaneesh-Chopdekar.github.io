@@ -53,4 +53,11 @@
 		padding: 0;
 		background: transparent;
 	}
+
+	.content-body :global(img) {
+		max-width: 100%;
+		height: auto;
+		border: 1px solid var(--border);
+		border-radius: calc(var(--window-radius) - 4px);
+	}
 </style>

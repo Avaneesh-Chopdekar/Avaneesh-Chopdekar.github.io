@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import type { ProjectMedia } from '#lib/content/content.js';
+	import type { ContentMedia } from '#lib/content/content.js';
 
 	type Props = {
-		media?: ProjectMedia;
+		media?: ContentMedia;
 		title: string;
 		variant: 'list' | 'detail';
 	};

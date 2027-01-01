@@ -121,6 +121,24 @@ describe('validateProjectFrontmatter', () => {
 });
 
 describe('validateCaseStudyFrontmatter', () => {
+	it('accepts featured media', () => {
+		const entry = validateCaseStudyFrontmatter(
+			{
+				...validProject,
+				role: 'Solo',
+				media: {
+					src: '/media/case-studies/a/diagram.gif',
+					alt: 'Architecture diagram',
+					orientation: 'landscape'
+				}
+			},
+			'test.md'
+		);
+
+		expect(entry.media?.src).toBe('/media/case-studies/a/diagram.gif');
+		expect(entry.media?.orientation).toBe('landscape');
+	});
+
 	it('requires a role', () => {
 		expect(() => validateCaseStudyFrontmatter(validProject, 'test.md')).toThrow(
 			/"role" is required/

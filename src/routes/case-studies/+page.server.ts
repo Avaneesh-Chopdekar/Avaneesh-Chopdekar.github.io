@@ -1,5 +1,5 @@
 import { listCaseStudies } from '#lib/content/content.js';
-import type { ContentLink } from '#lib/content/content.js';
+import type { CaseStudyMedia, ContentLink } from '#lib/content/content.js';
 import type { PageServerLoad } from './$types';
 
 export type CaseStudySummary = {
@@ -10,18 +10,20 @@ export type CaseStudySummary = {
 	role: string;
 	stack: string[];
 	links: ContentLink[];
+	media?: CaseStudyMedia;
 };
 
 export const load: PageServerLoad = () => ({
 	caseStudies: listCaseStudies().map(
-		({ slug, title, summary, date, role, stack, links }): CaseStudySummary => ({
+		({ slug, title, summary, date, role, stack, links, media }): CaseStudySummary => ({
 			slug,
 			title,
 			summary,
 			date,
 			role,
 			stack,
-			links
+			links,
+			media
 		})
 	)
 });

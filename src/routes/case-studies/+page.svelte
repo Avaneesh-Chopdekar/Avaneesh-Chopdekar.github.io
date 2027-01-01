@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { formatContentDate } from '#lib/content/content.js';
+	import ContentMedia from '#lib/components/content/ContentMedia.svelte';
 	import Window from '#lib/components/shell/Window.svelte';
 	import type { PageData } from './$types';
 
@@ -28,6 +29,7 @@
 				id={`case-study-${study.slug}`}
 			>
 				<article class="group flex h-full flex-col gap-3">
+					<ContentMedia media={study.media} title={study.title} variant="list" />
 					<p>{study.summary}</p>
 					<p class="font-mono text-xs text-muted">
 						<span class="uppercase">Role</span> — {study.role}

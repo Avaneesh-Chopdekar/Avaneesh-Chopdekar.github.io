@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { formatContentDate } from '#lib/content/content.js';
 	import ContentBody from '#lib/components/content/ContentBody.svelte';
+	import ContentMedia from '#lib/components/content/ContentMedia.svelte';
 	import Window from '#lib/components/shell/Window.svelte';
 	import type { PageData } from './$types';
 
@@ -23,6 +24,10 @@
 		headingLevel={1}
 	>
 		<p class="text-lg">{study.summary}</p>
+
+		<div class="mt-4">
+			<ContentMedia media={study.media} title={study.title} variant="detail" />
+		</div>
 
 		<dl class="mt-4 grid gap-3 sm:grid-cols-[8rem_1fr]">
 			<div class="flex gap-2 sm:contents">
