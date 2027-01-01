@@ -57,11 +57,12 @@
 	</div>
 {:else}
 	<div class="grid gap-[var(--window-gap)] md:grid-cols-2">
-		{#each data.projects as project (project.slug)}
+		{#each data.projects as project, index (project.slug)}
 			<Window
 				title={project.title}
 				meta={formatContentDate(project.date)}
 				id={`project-${project.slug}`}
+				style={`--window-delay: ${Math.min(index, 6) * 50}ms`}
 			>
 				<article class="group flex h-full flex-col gap-3">
 					<ContentMedia media={project.media} title={project.title} variant="list" />

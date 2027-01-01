@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
-	import { site, workspaces } from '#lib/config/site.js';
+	import { getActiveWorkspace, site, workspaces } from '#lib/config/site.js';
 
 	type BatteryManagerLike = EventTarget & {
 		level: number;
@@ -99,13 +99,7 @@
 		};
 	});
 
-	const activeWorkspace = $derived(
-		workspaces.find((workspace) =>
-			workspace.href === '/'
-				? page.url.pathname === '/'
-				: page.url.pathname === workspace.href || page.url.pathname.startsWith(`${workspace.href}/`)
-		)
-	);
+	const activeWorkspace = $derived(getActiveWorkspace(page.url.pathname));
 
 	const isActiveWorkspace = (id: string) => activeWorkspace?.id === id;
 

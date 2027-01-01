@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { onDestroy, onMount } from 'svelte';
-	import { site, socialLinks, workspaces } from '#lib/config/site.js';
+	import { getActiveWorkspace, site, socialLinks, workspaces } from '#lib/config/site.js';
 
 	// Icons adapted from Lucide (ISC License), inlined to avoid an icon dependency.
 	const itemClass =
@@ -64,13 +64,7 @@
 
 	onDestroy(() => clearTimeout(copyTimer));
 
-	const activeWorkspace = $derived(
-		workspaces.find((workspace) =>
-			workspace.href === '/'
-				? page.url.pathname === '/'
-				: page.url.pathname === workspace.href || page.url.pathname.startsWith(`${workspace.href}/`)
-		)
-	);
+	const activeWorkspace = $derived(getActiveWorkspace(page.url.pathname));
 </script>
 
 {#snippet githubIcon()}

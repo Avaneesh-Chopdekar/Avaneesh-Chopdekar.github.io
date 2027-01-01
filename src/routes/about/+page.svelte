@@ -149,7 +149,7 @@
 		</dl>
 	</Window>
 
-	<Window title="contact" id="contact-main">
+	<Window title="contact" id="contact-main" style="--window-delay: 60ms">
 		<p>You can reach me here:</p>
 		<ul class="mt-3 grid gap-2">
 			<li>
@@ -193,7 +193,7 @@
 		</span>
 	</Window>
 
-	<Window title="resume" id="resume-main">
+	<Window title="resume" id="resume-main" style="--window-delay: 120ms">
 		<p>One-page resume with my experience, projects, and skills.</p>
 		<p class="mt-4">
 			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- static PDF asset, not an app route -->

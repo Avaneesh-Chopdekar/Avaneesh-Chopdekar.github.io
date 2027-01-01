@@ -36,3 +36,12 @@ export const workspaces = [
 ] as const;
 
 export type Workspace = (typeof workspaces)[number];
+
+/** The workspace a pathname belongs to (detail routes belong to their section). */
+export function getActiveWorkspace(pathname: string): Workspace | undefined {
+	return workspaces.find((workspace) =>
+		workspace.href === '/'
+			? pathname === '/'
+			: pathname === workspace.href || pathname.startsWith(`${workspace.href}/`)
+	);
+}

@@ -22,11 +22,12 @@
 	</div>
 {:else}
 	<div class="grid gap-[var(--window-gap)] md:grid-cols-2">
-		{#each data.caseStudies as study (study.slug)}
+		{#each data.caseStudies as study, index (study.slug)}
 			<Window
 				title={study.title}
 				meta={formatContentDate(study.date)}
 				id={`case-study-${study.slug}`}
+				style={`--window-delay: ${Math.min(index, 6) * 50}ms`}
 			>
 				<article class="group flex h-full flex-col gap-3">
 					<ContentMedia media={study.media} title={study.title} variant="list" />

@@ -14,7 +14,7 @@
 - [x] Projects list and detail
 - [x] Case studies list and detail
 - [x] About, contact, resume
-- [ ] Tiling transitions and keyboard shortcuts
+- [x] Tiling transitions and keyboard shortcuts
 
 ## Week 3: polish
 

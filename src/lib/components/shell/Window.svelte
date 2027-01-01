@@ -6,17 +6,26 @@
 		meta?: string;
 		id?: string;
 		class?: string;
+		style?: string;
 		headingLevel?: 1 | 2;
 		children: Snippet;
 	};
 
-	let { title, meta, id, class: className = '', headingLevel = 2, children }: Props = $props();
+	let {
+		title,
+		meta,
+		id,
+		class: className = '',
+		style: styleProp = '',
+		headingLevel = 2,
+		children
+	}: Props = $props();
 
 	const headingId = $derived(id ? `${id}-title` : undefined);
 	const headingTag = $derived(headingLevel === 1 ? 'h1' : 'h2');
 </script>
 
-<section class="window {className}" aria-labelledby={headingId}>
+<section class="window {className}" style={styleProp} aria-labelledby={headingId}>
 	<header class="window__bar">
 		<span class="window__mark" aria-hidden="true"></span>
 		<svelte:element this={headingTag} id={headingId} class="window__title">{title}</svelte:element>
@@ -40,6 +49,8 @@
 		background: var(--bg-window);
 		box-shadow: var(--window-shadow);
 		animation: window-in var(--motion-window) var(--ease-window);
+		animation-delay: var(--window-delay, 0ms);
+		animation-fill-mode: backwards;
 	}
 
 	.window:hover,
