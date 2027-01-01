@@ -228,3 +228,15 @@ export function listCaseStudies(options: ListOptions = {}): CaseStudyEntry[] {
 export function getCaseStudy(slug: string, options: ListOptions = {}): CaseStudyEntry | undefined {
 	return listCaseStudies(options).find((entry) => entry.slug === slug);
 }
+
+const displayDate = new Intl.DateTimeFormat('en-GB', {
+	day: 'numeric',
+	month: 'short',
+	year: 'numeric',
+	timeZone: 'UTC'
+});
+
+/** Format a normalised YYYY-MM-DD date for display, e.g. "1 Jan 2027". */
+export function formatContentDate(isoDate: string): string {
+	return displayDate.format(new Date(`${isoDate}T00:00:00Z`));
+}

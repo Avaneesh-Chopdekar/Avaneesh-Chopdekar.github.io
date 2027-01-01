@@ -6,18 +6,20 @@
 		meta?: string;
 		id?: string;
 		class?: string;
+		headingLevel?: 1 | 2;
 		children: Snippet;
 	};
 
-	let { title, meta, id, class: className = '', children }: Props = $props();
+	let { title, meta, id, class: className = '', headingLevel = 2, children }: Props = $props();
 
 	const headingId = $derived(id ? `${id}-title` : undefined);
+	const headingTag = $derived(headingLevel === 1 ? 'h1' : 'h2');
 </script>
 
 <section class="window {className}" aria-labelledby={headingId}>
 	<header class="window__bar">
 		<span class="window__mark" aria-hidden="true"></span>
-		<h2 id={headingId} class="window__title">{title}</h2>
+		<svelte:element this={headingTag} id={headingId} class="window__title">{title}</svelte:element>
 		{#if meta}
 			<span class="window__meta" aria-hidden="true">{meta}</span>
 		{/if}

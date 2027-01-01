@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Component } from 'svelte';
 import {
+	formatContentDate,
 	listCaseStudies,
 	listProjects,
 	parseEntries,
@@ -124,6 +125,12 @@ describe('parseEntries', () => {
 				validateProjectFrontmatter
 			)
 		).toThrow(/no default component/);
+	});
+});
+
+describe('formatContentDate', () => {
+	it('formats ISO dates for display', () => {
+		expect(formatContentDate('2027-01-01')).toBe('1 Jan 2027');
 	});
 });
 

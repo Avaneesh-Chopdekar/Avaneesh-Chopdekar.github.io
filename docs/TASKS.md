@@ -11,7 +11,7 @@
 ## Week 2: content
 
 - [x] mdsvex content loader with typed frontmatter and tests
-- [ ] Projects list and detail
+- [x] Projects list and detail
 - [ ] Case studies list and detail
 - [ ] About, contact, resume
 - [ ] Tiling transitions and keyboard shortcuts
