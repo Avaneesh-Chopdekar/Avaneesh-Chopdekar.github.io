@@ -18,7 +18,7 @@
 
 ## Week 3: polish
 
-- [ ] Lockscreen
+- [x] Lockscreen
 - [ ] Toasts
 - [ ] SEO items from the spec
 - [ ] Accessibility and performance review
