@@ -10,7 +10,7 @@
 
 ## Week 2: content
 
-- [ ] mdsvex content loader with typed frontmatter and tests
+- [x] mdsvex content loader with typed frontmatter and tests
 - [ ] Projects list and detail
 - [ ] Case studies list and detail
 - [ ] About, contact, resume
