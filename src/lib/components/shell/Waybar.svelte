@@ -24,6 +24,12 @@
 	let bluetoothAvailable = $state<boolean | null>(null);
 	let batteryLevel = $state<number | null>(null);
 	let batteryCharging = $state<boolean | null>(null);
+	let navElement = $state<HTMLElement | null>(null);
+	let indicatorX = $state(0);
+	let indicatorY = $state(0);
+	let indicatorWidth = $state(0);
+	let indicatorHeight = $state(0);
+	let indicatorReady = $state(false);
 
 	onMount(() => {
 		let cancelled = false;
@@ -35,6 +41,12 @@
 		};
 		updateClock();
 		const interval = setInterval(updateClock, 1000);
+
+		const resizeObserver = new ResizeObserver(() => updateWorkspaceIndicator());
+		if (navElement) resizeObserver.observe(navElement);
+		requestAnimationFrame(() => updateWorkspaceIndicator());
+		window.addEventListener('resize', updateWorkspaceIndicator);
+		void document.fonts?.ready.then(() => updateWorkspaceIndicator());
 
 		const nav = navigator as unknown as NavigatorExtras;
 		const updateWifi = () => {
@@ -75,6 +87,8 @@
 		return () => {
 			cancelled = true;
 			clearInterval(interval);
+			resizeObserver.disconnect();
+			window.removeEventListener('resize', updateWorkspaceIndicator);
 			window.removeEventListener('online', updateWifi);
 			window.removeEventListener('offline', updateWifi);
 			nav.connection?.removeEventListener('change', updateWifi);
@@ -98,6 +112,27 @@
 	const barTitle = $derived(
 		!activeWorkspace || activeWorkspace.id === 'home' ? site.name : activeWorkspace.label
 	);
+
+	const shortTitle = $derived(activeWorkspace?.id === 'home' ? site.name.split(' ')[0] : barTitle);
+
+	function updateWorkspaceIndicator() {
+		if (!navElement || !activeWorkspace) return;
+		const activeLink = navElement.querySelector<HTMLElement>(
+			`[data-workspace-id="${activeWorkspace.id}"]`
+		);
+		if (!activeLink) return;
+		indicatorX = activeLink.offsetLeft;
+		indicatorY = activeLink.offsetTop;
+		indicatorWidth = activeLink.offsetWidth;
+		indicatorHeight = activeLink.offsetHeight;
+		indicatorReady = true;
+	}
+
+	$effect(() => {
+		void activeWorkspace?.id;
+		const frame = requestAnimationFrame(() => updateWorkspaceIndicator());
+		return () => cancelAnimationFrame(frame);
+	});
 
 	const dateLabel = $derived(
 		now
@@ -144,29 +179,38 @@
 	class="sticky top-0 z-[var(--z-bar)] border-b border-border bg-bar/90 font-mono backdrop-blur"
 >
 	<div
-		class="mx-auto grid h-14 w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-3 sm:gap-3 sm:px-4"
+		class="mx-auto grid h-11 w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 px-2 sm:h-12 sm:gap-3 sm:px-4"
 	>
 		<p
-			class="min-w-0 justify-self-start truncate text-sm font-semibold text-foreground"
+			class="min-w-0 justify-self-start truncate text-xs font-semibold text-foreground sm:text-sm"
 			title={barTitle}
 		>
-			{barTitle}
+			<span class="sm:hidden">{shortTitle}</span><span class="hidden sm:inline">{barTitle}</span>
 		</p>
 
 		<nav
+			bind:this={navElement}
 			aria-label="Workspaces"
-			class="flex items-center gap-1 justify-self-center rounded-full border border-border bg-raised/70 p-1"
+			class="relative flex items-center gap-0.5 justify-self-center rounded-full border border-border bg-raised/70 p-0.5 sm:p-1"
 		>
+			<span
+				class="workspace-indicator"
+				style="width: {indicatorWidth}px; height: {indicatorHeight}px; opacity: {indicatorReady
+					? 1
+					: 0}; transform: translateX({indicatorX}px) translateY({indicatorY}px)"
+				aria-hidden="true"
+			></span>
 			{#each workspaces as workspace (workspace.id)}
 				<!-- eslint-disable svelte/no-navigation-without-resolve -- plain workspace hrefs from site.ts -->
 				<a
 					href={workspace.href}
+					data-workspace-id={workspace.id}
 					aria-label={workspace.label}
 					aria-current={isActiveWorkspace(workspace.id) ? 'page' : undefined}
-					class="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-sm hover:bg-hover hover:text-foreground {isActiveWorkspace(
+					class="relative z-10 inline-flex h-8 min-w-8 items-center justify-center gap-1.5 rounded-full px-2 text-xs hover:text-foreground sm:h-9 sm:min-w-9 sm:px-2.5 sm:text-sm {isActiveWorkspace(
 						workspace.id
 					)
-						? 'bg-accent font-semibold text-accent-foreground'
+						? 'font-semibold text-accent-foreground'
 						: 'text-muted'}"
 				>
 					<span aria-hidden="true" class="tabular-nums">{workspace.shortcut}</span>
@@ -176,7 +220,7 @@
 			{/each}
 		</nav>
 
-		<div class="flex items-center gap-2 justify-self-end sm:gap-3">
+		<div class="flex items-center gap-1.5 justify-self-end sm:gap-2.5">
 			<span role="img" aria-label={wifiStatus} title={wifiStatus} class="inline-flex">
 				<svg
 					viewBox="0 0 24 24"
@@ -185,7 +229,7 @@
 					stroke-width="2"
 					stroke-linecap="round"
 					stroke-linejoin="round"
-					class="h-5 w-5 {wifiOnline === false
+					class="h-4 w-4 sm:h-5 sm:w-5 {wifiOnline === false
 						? 'text-danger'
 						: wifiOnline
 							? 'text-accent'
@@ -222,7 +266,7 @@
 					stroke-width="2"
 					stroke-linecap="round"
 					stroke-linejoin="round"
-					class="h-5 w-5 {bluetoothAvailable ? 'text-accent' : 'text-muted'}"
+					class="h-4 w-4 sm:h-5 sm:w-5 {bluetoothAvailable ? 'text-accent' : 'text-muted'}"
 					aria-hidden="true"
 				>
 					<path d="m7 7 10 10-5 5V2l5 5L7 17" />
@@ -242,7 +286,7 @@
 					stroke-width="2"
 					stroke-linecap="round"
 					stroke-linejoin="round"
-					class="h-5 w-5 {batteryCharging ? 'text-accent' : 'text-muted'}"
+					class="h-4 w-4 sm:h-5 sm:w-5 {batteryCharging ? 'text-accent' : 'text-muted'}"
 					aria-hidden="true"
 				>
 					<rect x="2" y="7" width="16" height="10" rx="2" />
@@ -265,7 +309,7 @@
 			</span>
 
 			<time
-				class="min-w-[5ch] shrink-0 text-right text-sm whitespace-nowrap text-accent tabular-nums md:min-w-[18ch]"
+				class="min-w-[5ch] shrink-0 text-right text-xs whitespace-nowrap text-accent tabular-nums sm:text-sm md:min-w-[18ch]"
 				datetime={now?.toISOString()}
 				title={now?.toLocaleString([], { dateStyle: 'full', timeStyle: 'medium' })}
 			>
@@ -274,3 +318,23 @@
 		</div>
 	</div>
 </header>
+
+<style>
+	.workspace-indicator {
+		position: absolute;
+		top: 0;
+		left: 0;
+		border-radius: 9999px;
+		background: var(--accent);
+		pointer-events: none;
+		transition:
+			transform var(--motion-window) var(--ease-window),
+			opacity var(--motion-window) var(--ease-window);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.workspace-indicator {
+			transition: none;
+		}
+	}
+</style>
