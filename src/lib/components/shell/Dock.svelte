@@ -278,7 +278,7 @@
 				onclick={() => (menuOpen = false)}
 			>
 				<span aria-hidden="true" class="leading-none tabular-nums">{workspace.shortcut}</span>
-				<span class="text-center">{workspace.label}</span>
+				<span aria-hidden="true" class="whitespace-nowrap">{workspace.shortLabel}</span>
 				<span
 					aria-hidden="true"
 					class="h-1 w-1 rounded-full {activeWorkspace?.id === workspace.id

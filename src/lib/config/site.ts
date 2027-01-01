@@ -23,10 +23,16 @@ export const socialLinks = [
 export type SocialLink = (typeof socialLinks)[number];
 
 export const workspaces = [
-	{ id: 'home', shortcut: '1', label: 'Home', href: '/' },
-	{ id: 'projects', shortcut: '2', label: 'Projects', href: '/projects' },
-	{ id: 'case-studies', shortcut: '3', label: 'Case Studies', href: '/case-studies' },
-	{ id: 'about', shortcut: '4', label: 'About', href: '/about' }
+	{ id: 'home', shortcut: '1', label: 'Home', shortLabel: 'Home', href: '/' },
+	{ id: 'projects', shortcut: '2', label: 'Projects', shortLabel: 'Projects', href: '/projects' },
+	{
+		id: 'case-studies',
+		shortcut: '3',
+		label: 'Case Studies',
+		shortLabel: 'Cases',
+		href: '/case-studies'
+	},
+	{ id: 'about', shortcut: '4', label: 'About', shortLabel: 'About', href: '/about' }
 ] as const;
 
 export type Workspace = (typeof workspaces)[number];
