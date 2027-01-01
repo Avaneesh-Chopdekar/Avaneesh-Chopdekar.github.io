@@ -13,7 +13,7 @@
 - [x] mdsvex content loader with typed frontmatter and tests
 - [x] Projects list and detail
 - [x] Case studies list and detail
-- [ ] About, contact, resume
+- [x] About, contact, resume
 - [ ] Tiling transitions and keyboard shortcuts
 
 ## Week 3: polish
