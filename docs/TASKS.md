@@ -4,7 +4,7 @@
 
 - [x] Scaffold SvelteKit, TypeScript, Tailwind, ESLint, Prettier, Vitest, adapter-static
 - [x] Design tokens, fonts, `site.ts`
-- [ ] Waybar, Dock, Window components
+- [x] Waybar, Dock, Window components
 - [ ] Routes and mobile layout
 - [ ] Deploy a first preview
 

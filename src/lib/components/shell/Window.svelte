@@ -1,0 +1,107 @@
+<script lang="ts">
+	import type { Snippet } from 'svelte';
+
+	type Props = {
+		title: string;
+		meta?: string;
+		id?: string;
+		class?: string;
+		children: Snippet;
+	};
+
+	let { title, meta, id, class: className = '', children }: Props = $props();
+
+	const headingId = $derived(id ? `${id}-title` : undefined);
+</script>
+
+<section class="window {className}" aria-labelledby={headingId}>
+	<header class="window__bar">
+		<span class="window__mark" aria-hidden="true"></span>
+		<h2 id={headingId} class="window__title">{title}</h2>
+		{#if meta}
+			<span class="window__meta" aria-hidden="true">{meta}</span>
+		{/if}
+	</header>
+	<div class="window__body">
+		{@render children()}
+	</div>
+</section>
+
+<style>
+	.window {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		overflow: hidden;
+		border: 1px solid var(--border);
+		border-radius: var(--window-radius);
+		background: var(--bg-window);
+		box-shadow: var(--window-shadow);
+		animation: window-in var(--motion-window) var(--ease-window);
+	}
+
+	.window:hover,
+	.window:focus-within {
+		border-color: var(--accent);
+	}
+
+	@keyframes window-in {
+		from {
+			opacity: 0;
+			transform: translateY(6px) scale(0.99);
+		}
+
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+
+	.window__bar {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.5rem 0.75rem;
+		border-bottom: 1px solid var(--border);
+		background: var(--bg-bar);
+		font-family: var(--font-display);
+	}
+
+	.window__mark {
+		width: 0.5rem;
+		height: 0.5rem;
+		flex: none;
+		background: var(--accent);
+	}
+
+	.window__title {
+		min-width: 0;
+		margin: 0;
+		overflow: hidden;
+		font-size: 0.875rem;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+		color: var(--text-secondary);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.window__meta {
+		margin-left: auto;
+		flex: none;
+		font-size: 0.75rem;
+		color: var(--text-secondary);
+	}
+
+	.window__body {
+		min-width: 0;
+		padding: 1rem;
+		overflow-wrap: anywhere;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.window {
+			animation: none;
+		}
+	}
+</style>
