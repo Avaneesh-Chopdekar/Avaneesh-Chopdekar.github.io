@@ -36,11 +36,11 @@
 	const prompt = `${c.green}guest@portfolio${c.reset}:${c.blue}~${c.reset}${c.mauve}$ ${c.reset}`;
 
 	const theme = {
-		background: '#181825',
+		background: 'rgba(17, 17, 27, 0.35)',
 		foreground: '#cdd6f4',
 		cursor: '#cba6f7',
 		cursorAccent: '#181825',
-		selectionBackground: '#45475a',
+		selectionBackground: 'rgba(69, 71, 90, 0.75)',
 		black: '#11111b',
 		red: '#f38ba8',
 		green: '#a6e3a1',
@@ -335,6 +335,7 @@
 				lineHeight: 1.25,
 				cursorBlink: true,
 				screenReaderMode: true,
+				allowTransparency: true,
 				theme
 			});
 			term.onData(handleData);
@@ -371,7 +372,7 @@
 		height: 28rem;
 		padding: 0.75rem;
 		overflow: hidden;
-		background: var(--bg-window);
+		background: transparent;
 		color: var(--ctp-text);
 		font-family: var(--font-display);
 		font-size: 0.8125rem;
@@ -396,5 +397,9 @@
 		min-height: 0;
 		width: 100%;
 		overflow: hidden;
+	}
+
+	.terminal-mount :global(.xterm-viewport) {
+		background-color: transparent !important;
 	}
 </style>

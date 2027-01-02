@@ -123,7 +123,7 @@
 		overflow: hidden;
 		border: 1px solid color-mix(in srgb, var(--border-strong) 80%, transparent);
 		border-radius: 0.9rem;
-		background: color-mix(in srgb, var(--bg-bar) 58%, transparent);
+		background: color-mix(in srgb, var(--bg-bar) 42%, transparent);
 		box-shadow: var(--window-shadow);
 		-webkit-backdrop-filter: blur(16px) saturate(1.15);
 		backdrop-filter: blur(16px) saturate(1.15);
