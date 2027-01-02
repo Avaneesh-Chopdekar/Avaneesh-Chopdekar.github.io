@@ -204,13 +204,20 @@
 
 	body {
 		background-color: var(--bg);
-		background-image: linear-gradient(rgb(17 17 27 / 58%), rgb(17 17 27 / 72%)), url('/dragon.jpg');
-		background-position: center;
-		background-size: cover;
-		background-attachment: fixed;
 		color: var(--text-primary);
 		font-family: var(--font-body);
 		line-height: 1.5;
+	}
+
+	body::before {
+		content: '';
+		position: fixed;
+		inset: 0;
+		z-index: -1;
+		background-image: linear-gradient(rgb(17 17 27 / 45%), rgb(17 17 27 / 62%)), url('/dragon.jpg');
+		background-position: center;
+		background-size: cover;
+		pointer-events: none;
 	}
 
 	h1,
