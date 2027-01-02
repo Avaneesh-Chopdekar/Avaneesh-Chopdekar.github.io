@@ -62,9 +62,10 @@
 	const fallbackText = [
 		'   ▄▄▄▄▄    guest@portfolio',
 		'  ██   ██   ──────────────────────',
-		'  ███████   Theme: Hyprland rice',
+		'  ███████   Theme: Catppuccin Mocha',
 		'  ██   ██   Shell: portfolio-sh',
-		'  ██   ██   Type "help" for commands.'
+		'  ██   ██   Type "help" for commands.',
+		'            guest@portfolio:~$ '
 	].join('\n');
 
 	function write(...lines: string[]) {
@@ -84,36 +85,66 @@
 		return `${seconds}s`;
 	}
 
-	function platform() {
+	// Platform ASCII logos, chosen from browser platform/user-agent hints.
+	const logos = {
+		windows: [' ████ ████', ' ████ ████', '          ', ' ████ ████', ' ████ ████'],
+		macos: ['    ▄▄    ', '  ▄████▄  ', ' ██▀  ▀█▀ ', '  ▀████▀  ', '   ▀▀▀▀   '],
+		linux: ['   ▄██▄   ', '  ██● ●██ ', '  ██  ██  ', '   ▀██▀   ', '  ▄█▀▀█▄  '],
+		android: ['  │  │    ', ' ▄██████▄ ', ' ██●  ●██ ', ' ████████ ', '  ▀████▀  '],
+		ios: ['  ┌────┐  ', '  │    │  ', '  │ ●● │  ', '  │  ○ │  ', '  └────┘  '],
+		web: ['  ▄▄▄▄▄▄  ', ' ▄██████▄ ', ' ██ ▄▄ ██ ', ' ▀██████▀ ', '  ▀▀▀▀▀▀  ']
+	} as const;
+
+	function detectPlatform(): { label: string; logo: readonly string[] } {
 		const nav = navigator as Navigator & { userAgentData?: { platform?: string } };
-		return nav.userAgentData?.platform || navigator.platform || 'Web';
+		const raw =
+			`${nav.userAgentData?.platform ?? ''} ${navigator.platform ?? ''} ${navigator.userAgent ?? ''}`.toLowerCase();
+		if (/iphone|ipad|ipod|ios/.test(raw)) return { label: 'iOS', logo: logos.ios };
+		if (/android/.test(raw)) return { label: 'Android', logo: logos.android };
+		if (/win/.test(raw)) return { label: 'Windows', logo: logos.windows };
+		if (/mac/.test(raw)) return { label: 'macOS', logo: logos.macos };
+		if (/linux|x11|ubuntu|fedora|arch|debian/.test(raw)) {
+			return { label: 'Linux', logo: logos.linux };
+		}
+		return { label: 'Web', logo: logos.web };
 	}
 
 	function fastfetch() {
-		const logo = ['   ▄▄▄▄▄   ', '  ██   ██  ', '  ███████  ', '  ██   ██  ', '  ██   ██  '];
+		const { label, logo } = detectPlatform();
 		const narrow = (term?.cols ?? 80) < 52;
 		const info: [string, string][] = [
 			['', `${c.mauve}guest@portfolio${c.reset}`],
 			['', `${c.dim}${'─'.repeat(narrow ? 14 : 23)}${c.reset}`],
-			['OS', platform()],
+			['OS', label],
 			['Host', location.host],
-			['Theme', 'Hyprland rice'],
+			['Theme', 'Catppuccin Mocha'],
 			['Shell', narrow ? 'portfolio-sh' : 'portfolio-sh 1.0'],
 			['Terminal', narrow ? 'xterm.js' : 'xterm.js 5.3'],
 			['Resolution', `${screen.width}x${screen.height}`],
 			['Uptime', uptime()],
-			[
-				'Work',
-				narrow
-					? `${projects.length}p / ${caseStudies.length}c`
-					: `${projects.length} projects / ${caseStudies.length} cases`
-			]
+			...(narrow
+				? ([
+						['Projects', String(projects.length)],
+						['Case studies', String(caseStudies.length)]
+					] as [string, string][])
+				: ([['Work', `${projects.length} projects / ${caseStudies.length} case studies`]] as [
+						string,
+						string
+					][]))
 		];
-		for (let i = 0; i < Math.max(logo.length, info.length); i++) {
-			const left = `${c.mauve}${(logo[i] ?? '').padEnd(12)}${c.reset}`;
-			const [key, value] = info[i] ?? ['', ''];
-			const right = key ? `${c.blue}${key.padEnd(11)}${c.reset}${value}` : value;
-			write(`${left}${right}`);
+		if (narrow) {
+			for (const line of logo) write(`${c.mauve}${line}${c.reset}`);
+			write('');
+			for (const [key, value] of info) {
+				write(key ? `${c.blue}${key.padEnd(13)}${c.reset}${value}` : value);
+			}
+		} else {
+			for (let i = 0; i < Math.max(logo.length, info.length); i++) {
+				const left = `${c.mauve}${(logo[i] ?? '').padEnd(12)}${c.reset}`;
+				const [key, value] = info[i] ?? ['', ''];
+				const right = key ? `${c.blue}${key.padEnd(11)}${c.reset}${value}` : value;
+				write(`${left}${right}`);
+			}
 		}
 		write('');
 		write(
@@ -140,7 +171,7 @@
 					`  ${c.green}fastfetch${c.reset}    show system info`,
 					`  ${c.green}about${c.reset}       short intro`,
 					`  ${c.green}projects${c.reset}    list projects`,
-					`  ${c.green}cases${c.reset}       list case studies`,
+					`  ${c.green}case-studies${c.reset} list case studies`,
 					`  ${c.green}contact${c.reset}     email and social links`,
 					`  ${c.green}open <slug>${c.reset}  open a project or case study`,
 					`  ${c.green}echo <text>${c.reset}  print text`,
@@ -165,8 +196,8 @@
 				}
 				write(`${c.dim}See ${resolve('/projects')} or run "open <slug>".${c.reset}`);
 				break;
-			case 'cases':
 			case 'case-studies':
+			case 'studies':
 				if (caseStudies.length === 0) write('TODO: no case studies yet.');
 				for (const study of caseStudies) {
 					write(`  ${c.mauve}${study.slug}${c.reset}  ${study.title}`);
@@ -182,7 +213,9 @@
 			case 'open': {
 				const target = args[0];
 				if (!target) {
-					write(`${c.red}usage:${c.reset} open <slug>  (run "projects" or "cases" for slugs)`);
+					write(
+						`${c.red}usage:${c.reset} open <slug>  (run "projects" or "case-studies" for slugs)`
+					);
 					break;
 				}
 				const project = projects.find((p) => p.slug === target);
@@ -270,8 +303,19 @@
 
 	function fit() {
 		if (!term || !container) return;
-		const cols = Math.max(24, Math.floor(container.clientWidth / 8));
-		const rows = Math.max(8, Math.floor(container.clientHeight / 17));
+		// Measure xterm's real cell size instead of guessing, so the terminal
+		// never overflows its container and its own viewport handles scrolling.
+		const screen = term.element?.querySelector<HTMLElement>('.xterm-rows');
+		const firstRow = screen?.firstElementChild;
+		const cellHeight = firstRow
+			? firstRow.getBoundingClientRect().height
+			: term.element
+				? term.element.clientHeight / term.rows
+				: 17;
+		const cellWidth = screen && term.cols > 0 ? screen.clientWidth / term.cols : 8;
+		if (cellHeight <= 0 || cellWidth <= 0) return;
+		const cols = Math.max(24, Math.floor(container.clientWidth / cellWidth));
+		const rows = Math.max(8, Math.floor(container.clientHeight / cellHeight));
 		term.resize(cols, rows);
 	}
 
@@ -293,8 +337,9 @@
 			term.onData(handleData);
 			term.open(container);
 			if (fallback) fallback.hidden = true;
-			fastfetch();
 			fit();
+			fastfetch();
+			printPrompt();
 			observer = new ResizeObserver(fit);
 			observer.observe(container);
 		});
@@ -320,7 +365,7 @@
 	.terminal-shell {
 		display: flex;
 		flex-direction: column;
-		height: 24rem;
+		height: 28rem;
 		padding: 0.75rem;
 		overflow: hidden;
 		background: var(--bg-window);

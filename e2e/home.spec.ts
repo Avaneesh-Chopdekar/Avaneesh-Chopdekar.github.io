@@ -27,7 +27,8 @@ test('terminal boots with fastfetch info and responds to commands', async ({ pag
 	const terminal = page.getByRole('region', { name: 'terminal' });
 	const screen = terminal.locator('.xterm-rows');
 
-	await expect(screen).toContainText('guest@portfolio');
+	await expect(screen).toContainText('guest@portfolio:~$');
+	await expect(screen).toContainText('Catppuccin Mocha');
 	await expect(screen).toContainText('Resolution');
 
 	await terminal.locator('.xterm-helper-textarea').focus();
@@ -38,6 +39,42 @@ test('terminal boots with fastfetch info and responds to commands', async ({ pag
 	await page.keyboard.type('projects');
 	await page.keyboard.press('Enter');
 	await expect(screen).toContainText('todo-featured-project');
+});
+
+test('terminal scrolls within its window', async ({ page }) => {
+	await page.goto('/');
+	const terminal = page.getByRole('region', { name: 'terminal' });
+	const viewport = terminal.locator('.xterm-viewport');
+
+	await terminal.locator('.xterm-helper-textarea').focus();
+	for (let i = 0; i < 8; i++) {
+		await page.keyboard.type('help');
+		await page.keyboard.press('Enter');
+	}
+
+	await expect.poll(() => viewport.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+	const initialScroll = await viewport.evaluate((el) => el.scrollTop);
+	expect(initialScroll).toBeGreaterThan(0);
+	const box = await viewport.boundingBox();
+	expect(box).toBeTruthy();
+	await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
+	await page.mouse.wheel(0, -300);
+	await expect.poll(() => viewport.evaluate((el) => el.scrollTop)).toBeLessThan(initialScroll);
+});
+
+test('fastfetch detects the browser platform', async ({ browser }) => {
+	const context = await browser.newContext({
+		userAgent:
+			'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+	});
+	const page = await context.newPage();
+	await page.addInitScript(() => sessionStorage.setItem('portfolio-lockscreen-seen', '1'));
+	await page.goto('/');
+
+	await expect(page.getByRole('region', { name: 'terminal' }).locator('.xterm-rows')).toContainText(
+		'Windows'
+	);
+	await context.close();
 });
 
 test('tiled windows form a two-column grid on desktop and stack on mobile', async ({ page }) => {
