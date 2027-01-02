@@ -19,7 +19,9 @@
 
 <h1 class="sr-only">Home — {site.name}</h1>
 
-<div class="grid gap-[var(--window-gap)] md:grid-cols-2">
+<div
+	class="grid gap-[var(--window-gap)] md:h-[38rem] md:grid-cols-2 md:grid-rows-[auto_minmax(0,1fr)]"
+>
 	<Window title="intro" meta="workspace 1" id="home-intro">
 		<p>{site.name} — {site.role}.</p>
 		<p>
@@ -47,13 +49,27 @@
 			{/each}
 		</footer>
 	</Window>
-	<Window title="projects" meta="workspace 2" id="home-projects">
-		<ProjectsCarousel {projects} />
+	<Window title="work" meta="workspace 2" id="home-work">
+		<section aria-labelledby="home-work-projects">
+			<h3 id="home-work-projects" class="font-mono text-xs text-muted uppercase">
+				Projects ({projects.length})
+			</h3>
+			<ProjectsCarousel {projects} />
+		</section>
+		<section aria-labelledby="home-work-cases" class="mt-4 border-t border-border pt-4">
+			<h3 id="home-work-cases" class="font-mono text-xs text-muted uppercase">
+				Case studies ({caseStudies.length})
+			</h3>
+			<CaseStudiesCarousel {caseStudies} />
+		</section>
 	</Window>
-	<Window title="case studies" meta="workspace 3" id="home-case-studies">
-		<CaseStudiesCarousel {caseStudies} />
-	</Window>
-	<Window title="terminal" meta="workspace 4" id="home-terminal">
-		<Terminal />
+	<Window
+		title="terminal"
+		meta="workspace 3"
+		id="home-terminal"
+		class="md:col-start-2 md:row-span-2 md:row-start-1"
+		flush
+	>
+		<Terminal {projects} {caseStudies} />
 	</Window>
 </div>

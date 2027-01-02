@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 test('client-side navigation moves focus to the main landmark', async ({ page }) => {
 	await page.goto('/');

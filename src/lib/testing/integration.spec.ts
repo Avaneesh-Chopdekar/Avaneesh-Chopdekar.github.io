@@ -58,9 +58,10 @@ describe('prerendered build output', () => {
 		);
 		expect(html).toContain('<h1 class="sr-only">Home — Avaneesh Chopdekar</h1>');
 		expect(html).toContain('id="home-intro-title"');
-		expect(html).toContain('id="home-projects-title"');
-		expect(html).toContain('id="home-case-studies-title"');
+		expect(html).toContain('id="home-work-title"');
 		expect(html).toContain('id="home-terminal-title"');
+		expect(html).toContain('id="home-work-projects"');
+		expect(html).toContain('id="home-work-cases"');
 		expect(html).toContain('TODO: Featured project');
 		expect(html).toContain('TODO: Case study');
 		expect(html).not.toContain('role="menu"');

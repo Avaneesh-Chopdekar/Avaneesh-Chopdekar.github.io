@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 test('home page has one h1, no fake menu roles, and new-tab announcements', async ({ page }) => {
 	await page.goto('/');

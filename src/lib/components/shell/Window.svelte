@@ -8,6 +8,8 @@
 		class?: string;
 		style?: string;
 		headingLevel?: 1 | 2;
+		/** Remove body padding so a child can fill the entire window. */
+		flush?: boolean;
 		children: Snippet;
 	};
 
@@ -18,6 +20,7 @@
 		class: className = '',
 		style: styleProp = '',
 		headingLevel = 2,
+		flush = false,
 		children
 	}: Props = $props();
 
@@ -33,7 +36,7 @@
 			<span class="window__meta" aria-hidden="true">{meta}</span>
 		{/if}
 	</header>
-	<div class="window__body">
+	<div class="window__body {flush ? 'window__body--flush' : ''}">
 		{@render children()}
 	</div>
 </section>
@@ -111,6 +114,11 @@
 		min-width: 0;
 		padding: 1rem;
 		overflow-wrap: anywhere;
+	}
+
+	.window__body--flush {
+		min-height: 0;
+		padding: 0;
 	}
 
 	@media (prefers-reduced-motion: reduce) {

@@ -22,10 +22,15 @@
 		<div class="embla__viewport" {@attach attachEmbla}>
 			<div class="embla__container">
 				{#each projects as project (project.slug)}
-					<div class="embla__slide">
-						<p>{project.title}</p>
-						<p>{project.summary}</p>
-						<a href={resolve('/projects/[slug]', { slug: project.slug })}>Open project</a>
+					<div class="embla__slide flex flex-col gap-2 py-1">
+						<p class="font-semibold">{project.title}</p>
+						<p class="text-sm text-muted">{project.summary}</p>
+						<a
+							href={resolve('/projects/[slug]', { slug: project.slug })}
+							class="font-mono text-sm text-accent underline underline-offset-4"
+						>
+							Open project
+						</a>
 					</div>
 				{/each}
 			</div>

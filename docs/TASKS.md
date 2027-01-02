@@ -24,4 +24,5 @@
 - [x] Accessibility and performance review
 - [x] Testing: unit, integration, e2e
 - [x] Homepage: Hyprland-style tiling workspace (intro window, projects/case-studies carousels, interactive terminal with xterm)
+- [x] Homepage: combine work into one window, functional fastfetch-style full-bleed terminal
 - [ ] Real content in, no TODOs left, production deploy

@@ -22,10 +22,15 @@
 		<div class="embla__viewport" {@attach attachEmbla}>
 			<div class="embla__container">
 				{#each caseStudies as study (study.slug)}
-					<div class="embla__slide">
-						<p>{study.title}</p>
-						<p>{study.summary}</p>
-						<a href={resolve('/case-studies/[slug]', { slug: study.slug })}>Open case study</a>
+					<div class="embla__slide flex flex-col gap-2 py-1">
+						<p class="font-semibold">{study.title}</p>
+						<p class="text-sm text-muted">{study.summary}</p>
+						<a
+							href={resolve('/case-studies/[slug]', { slug: study.slug })}
+							class="font-mono text-sm text-accent underline underline-offset-4"
+						>
+							Open case study
+						</a>
 					</div>
 				{/each}
 			</div>

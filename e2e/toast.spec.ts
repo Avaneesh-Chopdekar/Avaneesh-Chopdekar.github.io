@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 test('resume click shows a toast that can be dismissed', async ({ page }) => {
 	await page.goto('/');
