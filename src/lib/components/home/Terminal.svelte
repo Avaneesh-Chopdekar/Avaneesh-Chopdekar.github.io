@@ -113,17 +113,19 @@
 
 	function fastfetch() {
 		const compact = (term?.cols ?? 80) < 52;
+		const mobile = window.innerWidth < 768;
+		const stacked = compact || mobile;
 		const info: [string, string][] = [
 			['', `${c.mauve}guest@portfolio${c.reset}`],
-			['', `${c.dim}${'─'.repeat(compact ? 14 : 23)}${c.reset}`],
+			['', `${c.dim}${'─'.repeat(stacked ? 14 : 23)}${c.reset}`],
 			['OS', platformLabel()],
 			['Host', location.host],
 			['Theme', 'Catppuccin Mocha'],
-			['Shell', compact ? 'portfolio-sh' : 'portfolio-sh 1.0'],
-			['Terminal', compact ? 'xterm.js' : 'xterm.js 5.3'],
+			['Shell', stacked ? 'portfolio-sh' : 'portfolio-sh 1.0'],
+			['Terminal', stacked ? 'xterm.js' : 'xterm.js 5.3'],
 			['Resolution', `${screen.width}x${screen.height}`],
 			['Uptime', uptime()],
-			...(compact
+			...(stacked
 				? ([
 						['Projects', String(projects.length)],
 						['Case studies', String(caseStudies.length)]
@@ -133,7 +135,7 @@
 						string
 					][]))
 		];
-		if (compact) {
+		if (stacked) {
 			for (const line of archLogo) write(`${c.mauve}${line}${c.reset}`);
 			write('');
 			for (const [key, value] of info) {
@@ -149,7 +151,7 @@
 		}
 		write('');
 		write(
-			`${c.dim}${compact ? 'Type "help" for commands.' : 'Type "help" for commands, or explore the workspaces.'}${c.reset}`
+			`${c.dim}${stacked ? 'Type "help" for commands.' : 'Type "help" for commands, or explore the workspaces.'}${c.reset}`
 		);
 		write('');
 	}
