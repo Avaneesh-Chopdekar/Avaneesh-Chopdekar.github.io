@@ -22,4 +22,5 @@
 - [x] Toasts
 - [x] SEO items from the spec
 - [x] Accessibility and performance review
+- [x] Testing: unit, integration, e2e
 - [ ] Real content in, no TODOs left, production deploy
