@@ -190,7 +190,7 @@
 	@keyframes toast-in {
 		from {
 			opacity: 0;
-			transform: translateY(10px) scale(0.98);
+			transform: translateY(-10px) scale(0.98);
 		}
 
 		to {
@@ -202,7 +202,7 @@
 	@keyframes toast-out {
 		to {
 			opacity: 0;
-			transform: translateY(6px) scale(0.98);
+			transform: translateY(-6px) scale(0.98);
 		}
 	}
 
