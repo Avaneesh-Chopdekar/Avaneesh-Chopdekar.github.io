@@ -5,6 +5,7 @@
 	import { page } from '$app/state';
 	import favicon from '#lib/assets/favicon.svg';
 	import Dock from '#lib/components/shell/Dock.svelte';
+	import Toasts from '#lib/components/shell/Toasts.svelte';
 	import Waybar from '#lib/components/shell/Waybar.svelte';
 	import { getActiveWorkspace, site, workspaces } from '#lib/config/site.js';
 	import { onMount } from 'svelte';
@@ -85,6 +86,7 @@
 		{/key}
 	</main>
 	<Dock />
+	<Toasts />
 </div>
 
 <style>

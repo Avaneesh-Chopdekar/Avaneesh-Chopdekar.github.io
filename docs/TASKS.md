@@ -19,7 +19,7 @@
 ## Week 3: polish
 
 - [x] Lockscreen
-- [ ] Toasts
+- [x] Toasts
 - [ ] SEO items from the spec
 - [ ] Accessibility and performance review
 - [ ] Real content in, no TODOs left, production deploy

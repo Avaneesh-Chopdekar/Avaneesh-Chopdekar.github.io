@@ -1,40 +1,17 @@
 <script lang="ts">
-	import { onDestroy } from 'svelte';
 	import { site, socialLinks } from '#lib/config/site.js';
 	import Window from '#lib/components/shell/Window.svelte';
-
-	let copied = $state(false);
-	let copyTimer: ReturnType<typeof setTimeout> | undefined;
+	import { toasts } from '#lib/stores/toasts.svelte.js';
+	import { copyText } from '#lib/utils/clipboard.js';
 
 	async function copyEmail() {
-		try {
-			await navigator.clipboard.writeText(site.email);
-		} catch {
-			const textarea = document.createElement('textarea');
-			textarea.value = site.email;
-			textarea.setAttribute('readonly', '');
-			textarea.style.position = 'fixed';
-			textarea.style.opacity = '0';
-			document.body.appendChild(textarea);
-			textarea.select();
-			let succeeded: boolean;
-			try {
-				succeeded = document.execCommand('copy');
-			} catch {
-				succeeded = false;
-			}
-			document.body.removeChild(textarea);
-			if (!succeeded) return;
-		}
-
-		copied = true;
-		clearTimeout(copyTimer);
-		copyTimer = setTimeout(() => {
-			copied = false;
-		}, 2000);
+		const succeeded = await copyText(site.email);
+		if (succeeded) toasts.push('Email address copied to clipboard', 'success');
 	}
 
-	onDestroy(() => clearTimeout(copyTimer));
+	function notifyResumeDownload() {
+		toasts.push('Resume download started', 'info');
+	}
 
 	const rowClass =
 		'flex min-h-11 w-full items-center gap-3 rounded-xl border border-border bg-raised px-3 py-2 text-left hover:border-accent';
@@ -91,21 +68,6 @@
 	</svg>
 {/snippet}
 
-{#snippet checkIcon()}
-	<svg
-		viewBox="0 0 24 24"
-		fill="none"
-		stroke="currentColor"
-		stroke-width="2"
-		stroke-linecap="round"
-		stroke-linejoin="round"
-		class="h-5 w-5 shrink-0 text-accent"
-		aria-hidden="true"
-	>
-		<path d="M20 6 9 17l-5-5" />
-	</svg>
-{/snippet}
-
 {#snippet downloadIcon()}
 	<svg
 		viewBox="0 0 24 24"
@@ -159,14 +121,12 @@
 					class={rowClass}
 					onclick={copyEmail}
 				>
-					{#if copied}{@render checkIcon()}{:else}{@render mailIcon()}{/if}
+					{@render mailIcon()}
 					<span class="min-w-0">
 						<span class="block font-mono text-[11px] text-muted uppercase">Email</span>
 						<span class="block truncate">{site.email}</span>
 					</span>
-					<span aria-hidden="true" class="ml-auto shrink-0 font-mono text-xs text-muted">
-						{copied ? 'Copied' : 'Copy'}
-					</span>
+					<span aria-hidden="true" class="ml-auto shrink-0 font-mono text-xs text-muted">Copy</span>
 				</button>
 			</li>
 			<li>
@@ -188,9 +148,6 @@
 				</li>
 			{/each}
 		</ul>
-		<span class="sr-only" aria-live="polite">
-			{#if copied}Email address copied{/if}
-		</span>
 	</Window>
 
 	<Window title="resume" id="resume-main" style="--window-delay: 120ms">
@@ -201,6 +158,7 @@
 				href={site.resumeHref}
 				download
 				rel="external"
+				onclick={notifyResumeDownload}
 				class="inline-flex h-11 items-center gap-1.5 rounded-full bg-accent px-4 font-mono text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90"
 			>
 				{@render downloadIcon()} Download resume (PDF)

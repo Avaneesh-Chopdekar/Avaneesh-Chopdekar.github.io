@@ -1,7 +1,9 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { onDestroy, onMount } from 'svelte';
+	import { onMount } from 'svelte';
 	import { getActiveWorkspace, site, socialLinks, workspaces } from '#lib/config/site.js';
+	import { toasts } from '#lib/stores/toasts.svelte.js';
+	import { copyText } from '#lib/utils/clipboard.js';
 
 	// Icons adapted from Lucide (ISC License), inlined to avoid an icon dependency.
 	const itemClass =
@@ -9,37 +11,18 @@
 	const menuItemClass =
 		'flex h-11 w-full items-center gap-2 rounded-xl px-3 font-mono text-sm text-foreground hover:bg-hover';
 
-	let copied = $state(false);
-	let copyTimer: ReturnType<typeof setTimeout> | undefined;
 	let menuOpen = $state(false);
 	let menuButtonElement = $state<HTMLButtonElement | null>(null);
 
 	async function copyEmail() {
-		try {
-			await navigator.clipboard.writeText(site.email);
-		} catch {
-			const textarea = document.createElement('textarea');
-			textarea.value = site.email;
-			textarea.setAttribute('readonly', '');
-			textarea.style.position = 'fixed';
-			textarea.style.opacity = '0';
-			document.body.appendChild(textarea);
-			textarea.select();
-			let succeeded: boolean;
-			try {
-				succeeded = document.execCommand('copy');
-			} catch {
-				succeeded = false;
-			}
-			document.body.removeChild(textarea);
-			if (!succeeded) return;
-		}
+		const succeeded = await copyText(site.email);
+		if (!succeeded) return;
+		menuOpen = false;
+		toasts.push('Email address copied to clipboard', 'success');
+	}
 
-		copied = true;
-		clearTimeout(copyTimer);
-		copyTimer = setTimeout(() => {
-			copied = false;
-		}, 2000);
+	function notifyResumeDownload() {
+		toasts.push('Resume download started', 'info');
 	}
 
 	onMount(() => {
@@ -61,8 +44,6 @@
 			window.removeEventListener('keydown', closeMenuOnEscape);
 		};
 	});
-
-	onDestroy(() => clearTimeout(copyTimer));
 
 	const activeWorkspace = $derived(getActiveWorkspace(page.url.pathname));
 </script>
@@ -118,21 +99,6 @@
 	</svg>
 {/snippet}
 
-{#snippet checkIcon()}
-	<svg
-		viewBox="0 0 24 24"
-		fill="none"
-		stroke="currentColor"
-		stroke-width="2"
-		stroke-linecap="round"
-		stroke-linejoin="round"
-		class="h-5 w-5 shrink-0 text-accent"
-		aria-hidden="true"
-	>
-		<path d="M20 6 9 17l-5-5" />
-	</svg>
-{/snippet}
-
 {#snippet downloadIcon()}
 	<svg
 		viewBox="0 0 24 24"
@@ -181,25 +147,23 @@
 			class={itemClass}
 			onclick={copyEmail}
 		>
-			{#if copied}
-				{@render checkIcon()}
-				<span aria-hidden="true" class="hidden text-accent min-[420px]:inline">Copied</span>
-			{:else}
-				{@render mailIcon()}
-				<span aria-hidden="true" class="hidden min-[420px]:inline">Email</span>
-			{/if}
+			{@render mailIcon()}
+			<span aria-hidden="true" class="hidden min-[420px]:inline">Email</span>
 		</button>
 
 		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- static PDF asset, not an app route -->
-		<a href={site.resumeHref} aria-label="Resume PDF" class={itemClass} rel="external" download>
+		<a
+			href={site.resumeHref}
+			aria-label="Resume PDF"
+			class={itemClass}
+			rel="external"
+			download
+			onclick={notifyResumeDownload}
+		>
 			{@render downloadIcon()}
 			<span aria-hidden="true" class="hidden min-[420px]:inline">Resume</span>
 		</a>
 	</nav>
-
-	<span class="sr-only" aria-live="polite">
-		{#if copied}Email address copied{/if}
-	</span>
 </div>
 
 <!-- Mobile: full-width bottom navigation with links menu -->
@@ -242,7 +206,7 @@
 					class={menuItemClass}
 					onclick={copyEmail}
 				>
-					{#if copied}{@render checkIcon()}Copied{:else}{@render mailIcon()}Email{/if}
+					{@render mailIcon()}Email
 				</button>
 
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- static PDF asset, not an app route -->
@@ -252,7 +216,10 @@
 					class={menuItemClass}
 					rel="external"
 					download
-					onclick={() => (menuOpen = false)}
+					onclick={() => {
+						menuOpen = false;
+						notifyResumeDownload();
+					}}
 				>
 					{@render downloadIcon()}Resume PDF
 				</a>
@@ -303,8 +270,4 @@
 			<span aria-hidden="true">Links</span>
 		</button>
 	</nav>
-
-	<span class="sr-only" aria-live="polite">
-		{#if copied}Email address copied{/if}
-	</span>
 </div>
