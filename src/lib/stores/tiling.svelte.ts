@@ -80,7 +80,13 @@ export class TilingState {
 		this.activeTile = id;
 	}
 
+	#isDesktop() {
+		return window.matchMedia('(min-width: 768px)').matches;
+	}
+
 	onPointerDown = (event: PointerEvent) => {
+		// Touch scrolling on mobile must never trigger a window swap.
+		if (!this.#isDesktop()) return;
 		if (event.button !== 0 || this.draggingTile || shortcuts.open) return;
 		const target = event.target as Element | null;
 		if (!target?.closest('[data-drag-handle]')) return;
@@ -119,7 +125,7 @@ export class TilingState {
 	};
 
 	onKeyDown = (event: KeyboardEvent) => {
-		if (shortcuts.open) return;
+		if (!this.#isDesktop() || shortcuts.open) return;
 		if (!event.metaKey || event.repeat || event.shiftKey || event.ctrlKey || event.altKey) return;
 		const direction: Direction | null =
 			event.key === 'ArrowLeft'

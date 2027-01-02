@@ -72,21 +72,8 @@
 		"    /__,--'    '--,__\\"
 	];
 
-	// Hollow 3-line "AVANEESH" outline ASCII for small screens.
-	const nameLetters: readonly [string, string, string][] = [
-		[' /\\ ', '/__\\', '/  \\'], // A
-		['\\  /', ' \\ /', '  \\/'], // V
-		[' /\\ ', '/__\\', '/  \\'], // A
-		['|\\ |', '| \\|', '|  \\'], // N
-		[' ___', '|___', '|___'], // E
-		[' ___', '|___', '|___'], // E
-		[' ___', '|___', '___|'], // S
-		['|  |', '|__|', '|  |'] // H
-	];
-	const nameLogo = [0, 1, 2].map((row) => nameLetters.map((letter) => letter[row]).join(' '));
-
 	const fallbackText = [
-		...nameLogo,
+		...archLogo,
 		'',
 		'guest@portfolio',
 		'──────────────────',
@@ -125,11 +112,10 @@
 	}
 
 	function fastfetch() {
-		const mobile = window.innerWidth < 768;
 		const compact = (term?.cols ?? 80) < 52;
 		const info: [string, string][] = [
 			['', `${c.mauve}guest@portfolio${c.reset}`],
-			['', `${c.dim}${'─'.repeat(mobile ? 14 : 23)}${c.reset}`],
+			['', `${c.dim}${'─'.repeat(compact ? 14 : 23)}${c.reset}`],
 			['OS', platformLabel()],
 			['Host', location.host],
 			['Theme', 'Catppuccin Mocha'],
@@ -137,7 +123,7 @@
 			['Terminal', compact ? 'xterm.js' : 'xterm.js 5.3'],
 			['Resolution', `${screen.width}x${screen.height}`],
 			['Uptime', uptime()],
-			...(mobile
+			...(compact
 				? ([
 						['Projects', String(projects.length)],
 						['Case studies', String(caseStudies.length)]
@@ -147,8 +133,8 @@
 						string
 					][]))
 		];
-		if (mobile) {
-			for (const line of nameLogo) write(`${c.mauve}${line}${c.reset}`);
+		if (compact) {
+			for (const line of archLogo) write(`${c.mauve}${line}${c.reset}`);
 			write('');
 			for (const [key, value] of info) {
 				write(key ? `${c.blue}${key.padEnd(13)}${c.reset}${value}` : value);
@@ -163,7 +149,7 @@
 		}
 		write('');
 		write(
-			`${c.dim}${mobile ? 'Type "help" for commands.' : 'Type "help" for commands, or explore the workspaces.'}${c.reset}`
+			`${c.dim}${compact ? 'Type "help" for commands.' : 'Type "help" for commands, or explore the workspaces.'}${c.reset}`
 		);
 		write('');
 	}

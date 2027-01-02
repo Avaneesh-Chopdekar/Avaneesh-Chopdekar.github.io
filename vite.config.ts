@@ -6,6 +6,10 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { playwright } from '@vitest/browser-playwright';
 
 export default defineConfig({
+	// Pre-bundle xterm so Vitest browser mode doesn't reload mid-test on a cold cache.
+	optimizeDeps: {
+		include: ['xterm']
+	},
 	plugins: [
 		mdsvex({ extensions: ['.md'] }),
 		tailwindcss(),

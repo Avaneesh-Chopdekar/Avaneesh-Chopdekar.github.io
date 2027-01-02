@@ -62,7 +62,7 @@
 		flex-direction: column;
 		min-width: 0;
 		overflow: hidden;
-		border: 1px solid var(--border);
+		border: 2px solid var(--border);
 		border-radius: var(--window-radius);
 		background: var(--bg-window);
 		box-shadow: var(--window-shadow);
@@ -74,6 +74,9 @@
 	.window:hover,
 	.window:focus-within {
 		border-color: var(--accent);
+		box-shadow:
+			inset 0 0 0 1px var(--accent),
+			var(--window-shadow);
 	}
 
 	@keyframes window-in {
@@ -98,14 +101,16 @@
 		font-family: var(--font-display);
 	}
 
-	.window__bar--drag {
-		cursor: grab;
-		touch-action: none;
-		user-select: none;
-	}
+	@media (min-width: 768px) {
+		.window__bar--drag {
+			cursor: grab;
+			touch-action: none;
+			user-select: none;
+		}
 
-	.window__bar--drag:active {
-		cursor: grabbing;
+		.window__bar--drag:active {
+			cursor: grabbing;
+		}
 	}
 
 	.window__mark {

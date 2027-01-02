@@ -13,13 +13,13 @@ test('intro links look like buttons and the email link reads Email', async ({ pa
 	);
 });
 
-test('mobile terminal shows the compact AVANEESH ASCII', async ({ page }) => {
+test('mobile terminal shows the Arch ASCII fastfetch', async ({ page }) => {
 	await page.setViewportSize({ width: 360, height: 800 });
 	await page.goto('/');
 
 	const screen = page.getByRole('region', { name: 'terminal' }).locator('.xterm-rows');
-	await expect(screen).toContainText('/__\\');
-	await expect(screen).toContainText('|__|');
+	await expect(screen).toContainText('__');
+	await expect(screen).toContainText('guest@portfolio');
 	await expect(screen).toContainText('Catppuccin Mocha');
 });
 
