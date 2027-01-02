@@ -22,7 +22,7 @@
 
 {#if data.caseStudies.length === 0}
 	<div class="grid gap-[var(--window-gap)]">
-		<Window title="case-studies" meta="workspace 3" id="case-studies-main" headingLevel={1}>
+		<Window title="case-studies" meta="workspace 3" id="case-studies-main">
 			<h2>Nothing here yet</h2>
 			<p>TODO: case studies land here.</p>
 		</Window>

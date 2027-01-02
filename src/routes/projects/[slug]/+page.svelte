@@ -84,6 +84,7 @@
 						class="inline-flex h-11 items-center gap-1.5 rounded-full bg-accent px-4 font-mono text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90"
 					>
 						Live site {@render externalIcon()}
+						<span class="sr-only">(opens in new tab)</span>
 					</a>
 				{/if}
 				{#if project.github}
@@ -94,6 +95,7 @@
 						class="inline-flex h-11 items-center gap-1.5 rounded-full border border-border px-4 font-mono text-sm text-foreground hover:border-accent"
 					>
 						{@render githubIcon()} GitHub
+						<span class="sr-only">(opens in new tab)</span>
 					</a>
 				{/if}
 			</div>
@@ -156,6 +158,7 @@
 											class={externalLinkClass}
 										>
 											{link.label} <span aria-hidden="true">↗</span>
+											<span class="sr-only">(opens in new tab)</span>
 										</a>
 									{:else}
 										<a href={link.href} class={externalLinkClass}>{link.label}</a>

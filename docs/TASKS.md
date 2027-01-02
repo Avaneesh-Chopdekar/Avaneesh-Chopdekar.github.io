@@ -21,5 +21,5 @@
 - [x] Lockscreen
 - [x] Toasts
 - [x] SEO items from the spec
-- [ ] Accessibility and performance review
+- [x] Accessibility and performance review
 - [ ] Real content in, no TODOs left, production deploy

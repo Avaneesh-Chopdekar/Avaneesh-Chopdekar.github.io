@@ -13,6 +13,20 @@
 
 	let menuOpen = $state(false);
 	let menuButtonElement = $state<HTMLButtonElement | null>(null);
+	let menuElement = $state<HTMLElement | null>(null);
+
+	// Close the disclosure after navigation (the Dock persists across routes).
+	$effect(() => {
+		const { pathname } = page.url;
+		if (pathname) menuOpen = false;
+	});
+
+	// Move focus into the disclosure when it opens.
+	$effect(() => {
+		if (menuOpen) {
+			menuElement?.querySelector<HTMLElement>('a, button')?.focus();
+		}
+	});
 
 	async function copyEmail() {
 		const succeeded = await copyText(site.email);
@@ -129,7 +143,7 @@
 			<!-- eslint-disable svelte/no-navigation-without-resolve -- external profile URL, not an app route -->
 			<a
 				href={link.href}
-				aria-label={link.label}
+				aria-label={`${link.label} (opens in new tab)`}
 				target="_blank"
 				rel="noreferrer noopener"
 				class={itemClass}
@@ -177,17 +191,16 @@
 		class="relative flex border-t border-border bg-bar/95 font-mono backdrop-blur"
 	>
 		{#if menuOpen}
-			<div
+			<nav
 				id="dock-links-menu"
-				role="menu"
-				aria-label="Links"
+				aria-label="Links menu"
+				bind:this={menuElement}
 				class="absolute right-2 bottom-full mb-2 w-56 rounded-2xl border border-border bg-crust p-1.5 shadow-window"
 			>
 				{#each socialLinks as link (link.id)}
 					<!-- eslint-disable svelte/no-navigation-without-resolve -- external profile URL, not an app route -->
 					<a
 						href={link.href}
-						role="menuitem"
 						target="_blank"
 						rel="noreferrer noopener"
 						class={menuItemClass}
@@ -195,13 +208,13 @@
 					>
 						{#if link.id === 'github'}{@render githubIcon()}{:else}{@render linkedinIcon()}{/if}
 						{link.label}
+						<span class="sr-only">(opens in new tab)</span>
 					</a>
 					<!-- eslint-enable svelte/no-navigation-without-resolve -->
 				{/each}
 
 				<button
 					type="button"
-					role="menuitem"
 					aria-label={`Copy email address: ${site.email}`}
 					class={menuItemClass}
 					onclick={copyEmail}
@@ -212,7 +225,6 @@
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- static PDF asset, not an app route -->
 				<a
 					href={site.resumeHref}
-					role="menuitem"
 					class={menuItemClass}
 					rel="external"
 					download
@@ -223,7 +235,7 @@
 				>
 					{@render downloadIcon()}Resume PDF
 				</a>
-			</div>
+			</nav>
 		{/if}
 
 		<!-- eslint-disable svelte/no-navigation-without-resolve -- plain workspace hrefs from site.ts -->
@@ -253,9 +265,8 @@
 		<button
 			type="button"
 			bind:this={menuButtonElement}
-			aria-haspopup="menu"
 			aria-expanded={menuOpen}
-			aria-controls="dock-links-menu"
+			aria-controls={menuOpen ? 'dock-links-menu' : undefined}
 			aria-label="Links menu"
 			class="flex h-14 w-16 shrink-0 flex-col items-center justify-center gap-1 border-l border-border text-[11px] leading-tight {menuOpen
 				? 'text-accent'

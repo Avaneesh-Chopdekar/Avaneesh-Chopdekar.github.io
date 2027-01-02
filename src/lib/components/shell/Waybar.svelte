@@ -173,10 +173,10 @@
 	class="sticky top-0 z-[var(--z-bar)] border-b border-border bg-bar/90 font-mono backdrop-blur"
 >
 	<div
-		class="mx-auto grid h-11 w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 px-2 sm:h-12 sm:gap-3 sm:px-4"
+		class="mx-auto flex h-11 w-full max-w-6xl items-center justify-between gap-1.5 px-2 md:grid md:h-12 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-3 md:px-4"
 	>
 		<p
-			class="min-w-0 justify-self-start truncate text-xs font-semibold text-foreground sm:text-sm"
+			class="min-w-0 flex-1 truncate text-xs font-semibold text-foreground md:justify-self-start md:text-sm"
 			title={barTitle}
 		>
 			<span class="sm:hidden">{shortTitle}</span><span class="hidden sm:inline">{barTitle}</span>
@@ -185,7 +185,7 @@
 		<nav
 			bind:this={navElement}
 			aria-label="Workspaces"
-			class="relative flex items-center gap-0.5 justify-self-center rounded-full border border-border bg-raised/70 p-0.5 sm:p-1"
+			class="relative hidden items-center gap-0.5 justify-self-center rounded-full border border-border bg-raised/70 p-0.5 md:flex md:p-1"
 		>
 			<span
 				class="workspace-indicator"
@@ -214,7 +214,7 @@
 			{/each}
 		</nav>
 
-		<div class="flex items-center gap-1.5 justify-self-end sm:gap-2.5">
+		<div class="flex shrink-0 items-center gap-1.5 md:gap-2.5 md:justify-self-end">
 			<span role="img" aria-label={wifiStatus} title={wifiStatus} class="inline-flex">
 				<svg
 					viewBox="0 0 24 24"

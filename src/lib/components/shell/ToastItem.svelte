@@ -11,6 +11,9 @@
 	let leaving = $state(false);
 	let removeTimer: ReturnType<typeof setTimeout> | undefined;
 	let autoTimer: ReturnType<typeof setTimeout> | undefined;
+	let paused = $state(false);
+
+	const TOAST_DURATION = 5000;
 
 	function close() {
 		if (leaving) return;
@@ -23,8 +26,29 @@
 		removeTimer = setTimeout(() => toasts.dismiss(toast.id), 180);
 	}
 
+	function startAutoTimer() {
+		autoTimer = setTimeout(() => {
+			if (!paused) close();
+		}, TOAST_DURATION);
+	}
+
+	function pause() {
+		if (paused) return;
+		paused = true;
+		if (autoTimer) {
+			clearTimeout(autoTimer);
+			autoTimer = undefined;
+		}
+	}
+
+	function resume() {
+		if (!paused) return;
+		paused = false;
+		startAutoTimer();
+	}
+
 	onMount(() => {
-		autoTimer = setTimeout(close, 3400);
+		startAutoTimer();
 		return () => {
 			clearTimeout(autoTimer);
 			clearTimeout(removeTimer);
@@ -32,7 +56,13 @@
 	});
 </script>
 
-<li class="toast {leaving ? 'toast--leaving' : ''}">
+<li
+	class="toast {leaving ? 'toast--leaving' : ''}"
+	onmouseenter={pause}
+	onmouseleave={resume}
+	onfocusin={pause}
+	onfocusout={resume}
+>
 	<div class="toast__bar">
 		<span class="toast__dots" aria-hidden="true">
 			<span></span><span></span><span></span>

@@ -77,6 +77,7 @@
 											class={externalLinkClass}
 										>
 											{link.label} <span aria-hidden="true">↗</span>
+											<span class="sr-only">(opens in new tab)</span>
 										</a>
 									{:else}
 										<a href={link.href} class={externalLinkClass}>{link.label}</a>

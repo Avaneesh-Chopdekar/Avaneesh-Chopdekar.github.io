@@ -1,6 +1,6 @@
 <script lang="ts">
 	import '../app.css';
-	import { goto, onNavigate } from '$app/navigation';
+	import { afterNavigate, goto, onNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import favicon from '#lib/assets/favicon.svg';
@@ -12,6 +12,9 @@
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+
+	let mainElement = $state<HTMLElement | null>(null);
+	let isInitialNavigation = true;
 
 	const personJsonLd = JSON.stringify({
 		'@context': 'https://schema.org',
@@ -46,9 +49,19 @@
 					: 'fade';
 	});
 
+	afterNavigate(() => {
+		// Move focus to the main landmark after client-side route changes so
+		// keyboard and screen-reader users start at the new page content.
+		if (isInitialNavigation) {
+			isInitialNavigation = false;
+			return;
+		}
+		mainElement?.focus({ preventScroll: true });
+	});
+
 	onMount(() => {
 		const onKeyDown = (event: KeyboardEvent) => {
-			if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
+			if (event.repeat || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
 
 			const target = event.target;
 			if (
@@ -86,7 +99,9 @@
 	<Waybar />
 	<main
 		id="main-content"
+		bind:this={mainElement}
 		tabindex="-1"
+		aria-label="Page content"
 		class="mx-auto w-full max-w-6xl flex-1 px-3 pt-4 pb-24 sm:px-4 sm:pt-6"
 	>
 		{#key page.url.pathname}

@@ -95,7 +95,7 @@
 <h1 class="sr-only">About</h1>
 
 <div class="grid gap-[var(--window-gap)] md:grid-cols-2">
-	<Window title="about" meta="workspace 4" id="about-main" headingLevel={1} class="md:col-span-2">
+	<Window title="about" meta="workspace 4" id="about-main" class="md:col-span-2">
 		<p class="text-lg">{site.name} — {site.role}</p>
 		<p class="mt-3">
 			TODO: Add a short bio here — where you're based, what you enjoy building, and what you're
@@ -150,6 +150,7 @@
 						{#if link.id === 'github'}{@render githubIcon()}{:else}{@render linkedinIcon()}{/if}
 						<span>{link.label}</span>
 						<span aria-hidden="true" class="ml-auto font-mono text-xs text-muted">↗</span>
+						<span class="sr-only">(opens in new tab)</span>
 					</a>
 					<!-- eslint-enable svelte/no-navigation-without-resolve -->
 				</li>

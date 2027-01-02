@@ -57,7 +57,7 @@
 
 {#if data.projects.length === 0}
 	<div class="grid gap-[var(--window-gap)]">
-		<Window title="projects" meta="workspace 2" id="projects-main" headingLevel={1}>
+		<Window title="projects" meta="workspace 2" id="projects-main">
 			<h2>Nothing here yet</h2>
 			<p>TODO: featured projects land here.</p>
 		</Window>
@@ -106,7 +106,7 @@
 							{#if project.github}
 								<a
 									href={project.github}
-									aria-label={`${project.title} on GitHub`}
+									aria-label={`${project.title} on GitHub (opens in new tab)`}
 									target="_blank"
 									rel="noreferrer noopener"
 									class="inline-flex h-11 items-center gap-1.5 rounded-full px-2 font-mono text-sm text-muted hover:text-foreground"
@@ -118,7 +118,7 @@
 							{#if project.liveUrl}
 								<a
 									href={project.liveUrl}
-									aria-label={`${project.title} live site`}
+									aria-label={`${project.title} live site (opens in new tab)`}
 									target="_blank"
 									rel="noreferrer noopener"
 									class="inline-flex h-11 items-center gap-1.5 rounded-full px-2 font-mono text-sm text-accent hover:text-foreground"

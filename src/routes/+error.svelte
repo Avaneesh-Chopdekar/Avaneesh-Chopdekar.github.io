@@ -15,7 +15,9 @@
 
 <div class="grid gap-[var(--window-gap)]">
 	<Window title={`error ${page.status}`} meta="shell" id="error-main" headingLevel={1}>
-		<h1>{notFound ? '404 — page not found' : 'Something went wrong'}</h1>
+		<h2 class="mt-2 text-2xl font-semibold">
+			{notFound ? '404 — page not found' : 'Something went wrong'}
+		</h2>
 		<p class="mt-2">
 			{#if notFound}
 				The page you opened does not exist or may have moved.
