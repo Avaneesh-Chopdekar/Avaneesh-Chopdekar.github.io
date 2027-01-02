@@ -90,7 +90,7 @@
 	<svelte:element this={'script'} type="application/ld+json">{personJsonLd}</svelte:element>
 </svelte:head>
 
-<div class="flex min-h-dvh flex-col bg-bg text-foreground md:h-dvh md:overflow-hidden">
+<div class="flex min-h-dvh flex-col text-foreground md:h-dvh md:overflow-hidden">
 	<a
 		href="#main-content"
 		class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[var(--z-toast)] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:font-mono focus:text-accent-foreground"

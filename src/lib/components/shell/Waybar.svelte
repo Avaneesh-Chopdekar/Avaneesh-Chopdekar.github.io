@@ -170,7 +170,7 @@
 </script>
 
 <header
-	class="sticky top-0 z-[var(--z-bar)] border-b border-border bg-bar/90 font-mono backdrop-blur"
+	class="sticky top-0 z-[var(--z-bar)] border-b border-border/70 bg-crust/35 font-mono backdrop-blur-xl"
 >
 	<div
 		class="mx-auto flex h-11 w-full max-w-6xl items-center justify-between gap-1.5 px-2 md:grid md:h-12 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-3 md:px-4"
@@ -185,7 +185,7 @@
 		<nav
 			bind:this={navElement}
 			aria-label="Workspaces"
-			class="relative hidden items-center gap-0.5 justify-self-center rounded-full border border-border bg-raised/70 p-0.5 md:flex md:p-1"
+			class="relative hidden items-center gap-0.5 justify-self-center rounded-full border border-border/70 bg-raised/35 p-0.5 backdrop-blur-md md:flex md:p-1"
 		>
 			<span
 				class="workspace-indicator"

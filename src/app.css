@@ -203,7 +203,11 @@
 	}
 
 	body {
-		background: var(--bg);
+		background-color: var(--bg);
+		background-image: linear-gradient(rgb(17 17 27 / 58%), rgb(17 17 27 / 72%)), url('/dragon.jpg');
+		background-position: center;
+		background-size: cover;
+		background-attachment: fixed;
 		color: var(--text-primary);
 		font-family: var(--font-body);
 		line-height: 1.5;

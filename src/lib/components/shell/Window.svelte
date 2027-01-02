@@ -62,10 +62,12 @@
 		flex-direction: column;
 		min-width: 0;
 		overflow: hidden;
-		border: 2px solid var(--border);
+		border: 2px solid color-mix(in srgb, var(--border-strong) 80%, transparent);
 		border-radius: var(--window-radius);
-		background: var(--bg-window);
+		background: color-mix(in srgb, var(--bg-window) 68%, transparent);
 		box-shadow: var(--window-shadow);
+		backdrop-filter: blur(18px) saturate(1.15);
+		-webkit-backdrop-filter: blur(18px) saturate(1.15);
 		animation: window-in var(--motion-window) var(--ease-window);
 		animation-delay: var(--window-delay, 0ms);
 		animation-fill-mode: backwards;
@@ -96,8 +98,8 @@
 		align-items: center;
 		gap: 0.5rem;
 		padding: 0.5rem 0.75rem;
-		border-bottom: 1px solid var(--border);
-		background: var(--bg-bar);
+		border-bottom: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+		background: color-mix(in srgb, var(--bg-bar) 55%, transparent);
 		font-family: var(--font-display);
 	}
 

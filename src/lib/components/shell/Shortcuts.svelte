@@ -16,7 +16,7 @@
 	aria-haspopup="dialog"
 	title="Keyboard shortcuts"
 	onclick={() => (shortcuts.open = true)}
-	class="fixed right-3 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-[var(--z-dock)] hidden h-11 w-11 items-center justify-center rounded-full border border-border bg-crust/90 font-mono text-sm font-semibold text-accent shadow-window backdrop-blur hover:border-accent md:right-4 md:bottom-4 md:inline-flex md:h-9 md:w-9"
+	class="fixed right-3 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-[var(--z-dock)] hidden h-11 w-11 items-center justify-center rounded-full border border-border/70 bg-crust/40 font-mono text-sm font-semibold text-accent shadow-window backdrop-blur-xl hover:border-accent md:right-4 md:bottom-4 md:inline-flex md:h-9 md:w-9"
 >
 	?
 </button>
@@ -82,8 +82,10 @@
 		padding: 1.25rem;
 		border: 1px solid var(--border-strong);
 		border-radius: var(--window-radius);
-		background: var(--bg-window);
+		background: color-mix(in srgb, var(--bg-window) 72%, transparent);
 		box-shadow: var(--window-shadow);
+		backdrop-filter: blur(18px) saturate(1.15);
+		-webkit-backdrop-filter: blur(18px) saturate(1.15);
 		animation: dialog-in var(--motion-window) var(--ease-window);
 	}
 

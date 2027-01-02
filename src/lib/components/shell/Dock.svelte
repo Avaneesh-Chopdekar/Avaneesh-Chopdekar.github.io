@@ -137,7 +137,7 @@
 >
 	<nav
 		aria-label="Links"
-		class="pointer-events-auto flex items-center gap-1 rounded-full border border-border bg-crust/90 p-1.5 shadow-window backdrop-blur"
+		class="pointer-events-auto flex items-center gap-1 rounded-full border border-border/70 bg-crust/35 p-1.5 shadow-window backdrop-blur-xl"
 	>
 		{#each socialLinks as link (link.id)}
 			<!-- eslint-disable svelte/no-navigation-without-resolve -- external profile URL, not an app route -->
@@ -188,14 +188,14 @@
 >
 	<nav
 		aria-label="Workspaces"
-		class="relative flex border-t border-border bg-bar/95 font-mono backdrop-blur"
+		class="relative flex border-t border-border/70 bg-crust/40 font-mono backdrop-blur-xl"
 	>
 		{#if menuOpen}
 			<nav
 				id="dock-links-menu"
 				aria-label="Links menu"
 				bind:this={menuElement}
-				class="absolute right-2 bottom-full mb-2 w-56 rounded-2xl border border-border bg-crust p-1.5 shadow-window"
+				class="absolute right-2 bottom-full mb-2 w-56 rounded-2xl border border-border/70 bg-crust/70 p-1.5 shadow-window backdrop-blur-xl"
 			>
 				{#each socialLinks as link (link.id)}
 					<!-- eslint-disable svelte/no-navigation-without-resolve -- external profile URL, not an app route -->
