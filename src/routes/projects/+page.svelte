@@ -3,6 +3,7 @@
 	import Seo from '#lib/components/seo/Seo.svelte';
 	import { formatContentDate } from '#lib/content/content.js';
 	import ContentMedia from '#lib/components/content/ContentMedia.svelte';
+	import TilingGrid from '#lib/components/shell/TilingGrid.svelte';
 	import Window from '#lib/components/shell/Window.svelte';
 	import type { PageData } from './$types';
 
@@ -56,19 +57,27 @@
 <h1 class="sr-only">Projects</h1>
 
 {#if data.projects.length === 0}
-	<div class="grid gap-[var(--window-gap)]">
-		<Window title="projects" meta="workspace 2" id="projects-main">
+	<TilingGrid class="grid gap-[var(--window-gap)]">
+		<Window
+			title="projects"
+			meta="workspace 2"
+			id="projects-main"
+			dataTileId="projects-main"
+			draggable
+		>
 			<h2>Nothing here yet</h2>
 			<p>TODO: featured projects land here.</p>
 		</Window>
-	</div>
+	</TilingGrid>
 {:else}
-	<div class="grid gap-[var(--window-gap)] md:grid-cols-2">
+	<TilingGrid class="grid gap-[var(--window-gap)] md:grid-cols-2">
 		{#each data.projects as project, index (project.slug)}
 			<Window
 				title={project.title}
 				meta={formatContentDate(project.date)}
 				id={`project-${project.slug}`}
+				dataTileId={`project-${project.slug}`}
+				draggable
 				style={`--window-delay: ${Math.min(index, 6) * 50}ms`}
 			>
 				<article class="group flex h-full flex-col gap-3">
@@ -139,5 +148,5 @@
 				</article>
 			</Window>
 		{/each}
-	</div>
+	</TilingGrid>
 {/if}

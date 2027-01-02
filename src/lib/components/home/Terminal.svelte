@@ -72,8 +72,15 @@
 		"    /__,--'    '--,__\\"
 	];
 
+	// Compact 3-line "AVANEESH" text ASCII for small screens.
+	const nameLogo = [
+		'▄▀▄ █ █ ▄▀▄ █▄█ ███ ███ ▄██ █ █',
+		'███ █ █ ███ ███ ██▀ ██▀ ▀▄▀ ███',
+		'▀ ▀ ▀▄▀ ▀ ▀ █ █ ███ ███ ██▄ █ █'
+	];
+
 	const fallbackText = [
-		...archLogo,
+		...nameLogo,
 		'',
 		'guest@portfolio',
 		'──────────────────',
@@ -112,18 +119,19 @@
 	}
 
 	function fastfetch() {
-		const narrow = (term?.cols ?? 80) < 74;
+		const mobile = window.innerWidth < 768;
+		const compact = (term?.cols ?? 80) < 52;
 		const info: [string, string][] = [
 			['', `${c.mauve}guest@portfolio${c.reset}`],
-			['', `${c.dim}${'─'.repeat(narrow ? 14 : 23)}${c.reset}`],
+			['', `${c.dim}${'─'.repeat(mobile ? 14 : 23)}${c.reset}`],
 			['OS', platformLabel()],
 			['Host', location.host],
 			['Theme', 'Catppuccin Mocha'],
-			['Shell', narrow ? 'portfolio-sh' : 'portfolio-sh 1.0'],
-			['Terminal', narrow ? 'xterm.js' : 'xterm.js 5.3'],
+			['Shell', compact ? 'portfolio-sh' : 'portfolio-sh 1.0'],
+			['Terminal', compact ? 'xterm.js' : 'xterm.js 5.3'],
 			['Resolution', `${screen.width}x${screen.height}`],
 			['Uptime', uptime()],
-			...(narrow
+			...(mobile
 				? ([
 						['Projects', String(projects.length)],
 						['Case studies', String(caseStudies.length)]
@@ -133,23 +141,23 @@
 						string
 					][]))
 		];
-		if (narrow) {
-			for (const line of archLogo) write(`${c.mauve}${line}${c.reset}`);
+		if (mobile) {
+			for (const line of nameLogo) write(`${c.mauve}${line}${c.reset}`);
 			write('');
 			for (const [key, value] of info) {
 				write(key ? `${c.blue}${key.padEnd(13)}${c.reset}${value}` : value);
 			}
 		} else {
 			for (let i = 0; i < Math.max(archLogo.length, info.length); i++) {
-				const left = `${c.mauve}${(archLogo[i] ?? '').padEnd(23)}${c.reset}`;
+				const left = `${c.mauve}${(archLogo[i] ?? '').padEnd(27)}${c.reset}`;
 				const [key, value] = info[i] ?? ['', ''];
-				const right = key ? `${c.blue}${key.padEnd(11)}${c.reset}${value}` : value;
+				const right = key ? `${c.blue}${key.padEnd(10)}${c.reset}${value}` : value;
 				write(`${left}${right}`);
 			}
 		}
 		write('');
 		write(
-			`${c.dim}${narrow ? 'Type "help" for commands.' : 'Type "help" for commands, or explore the workspaces.'}${c.reset}`
+			`${c.dim}${mobile ? 'Type "help" for commands.' : 'Type "help" for commands, or explore the workspaces.'}${c.reset}`
 		);
 		write('');
 	}

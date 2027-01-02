@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Seo from '#lib/components/seo/Seo.svelte';
 	import { site, socialLinks } from '#lib/config/site.js';
+	import TilingGrid from '#lib/components/shell/TilingGrid.svelte';
 	import Window from '#lib/components/shell/Window.svelte';
 	import { toasts } from '#lib/stores/toasts.svelte.js';
 	import { copyText } from '#lib/utils/clipboard.js';
@@ -94,8 +95,8 @@
 
 <h1 class="sr-only">About</h1>
 
-<div class="grid gap-[var(--window-gap)] md:grid-cols-2">
-	<Window title="about" meta="workspace 4" id="about-main" class="md:col-span-2">
+<TilingGrid class="grid gap-[var(--window-gap)] md:grid-cols-2">
+	<Window title="about" meta="workspace 4" id="about-main" dataTileId="about" draggable>
 		<p class="text-lg">{site.name} — {site.role}</p>
 		<p class="mt-3">
 			TODO: Add a short bio here — where you're based, what you enjoy building, and what you're
@@ -118,7 +119,13 @@
 		</dl>
 	</Window>
 
-	<Window title="contact" id="contact-main" style="--window-delay: 60ms">
+	<Window
+		title="contact"
+		id="contact-main"
+		dataTileId="contact"
+		draggable
+		style="--window-delay: 60ms"
+	>
 		<p>You can reach me here:</p>
 		<ul class="mt-3 grid gap-2">
 			<li>
@@ -158,7 +165,13 @@
 		</ul>
 	</Window>
 
-	<Window title="resume" id="resume-main" style="--window-delay: 120ms">
+	<Window
+		title="resume"
+		id="resume-main"
+		dataTileId="resume"
+		draggable
+		style="--window-delay: 120ms"
+	>
 		<p>One-page resume with my experience, projects, and skills.</p>
 		<p class="mt-4">
 			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- static PDF asset, not an app route -->
@@ -176,4 +189,4 @@
 			TODO: replace <code>static/resume.pdf</code> with the real resume.
 		</p>
 	</Window>
-</div>
+</TilingGrid>

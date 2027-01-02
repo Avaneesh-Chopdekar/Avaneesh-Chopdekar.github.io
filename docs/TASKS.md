@@ -26,4 +26,5 @@
 - [x] Homepage: Hyprland-style tiling workspace (intro window, projects/case-studies carousels, interactive terminal with xterm)
 - [x] Homepage: combine work into one window, functional fastfetch-style full-bleed terminal
 - [x] Desktop shell: full-viewport tiling, drag/keyboard window swapping, Arch ASCII fastfetch, shortcuts help
+- [x] Shared tiling across pages, mobile AVANEESH ASCII, button-styled intro links
 - [ ] Real content in, no TODOs left, production deploy
