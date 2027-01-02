@@ -27,4 +27,5 @@
 - [x] Homepage: combine work into one window, functional fastfetch-style full-bleed terminal
 - [x] Desktop shell: full-viewport tiling, drag/keyboard window swapping, Arch ASCII fastfetch, shortcuts help
 - [x] Shared tiling across pages, mobile AVANEESH ASCII, button-styled intro links
+- [x] Adaptive Hyprland tiling across all pages, mobile document scroll, hollow AVANEESH ASCII
 - [ ] Real content in, no TODOs left, production deploy

@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import Seo from '#lib/components/seo/Seo.svelte';
+	import TilingGrid from '#lib/components/shell/TilingGrid.svelte';
 	import Window from '#lib/components/shell/Window.svelte';
 
 	const notFound = $derived(page.status === 404);
@@ -13,8 +14,15 @@
 	noindex
 />
 
-<div class="grid gap-[var(--window-gap)]">
-	<Window title={`error ${page.status}`} meta="shell" id="error-main" headingLevel={1}>
+<TilingGrid>
+	<Window
+		title={`error ${page.status}`}
+		meta="shell"
+		id="error-main"
+		headingLevel={1}
+		dataTileId="error"
+		draggable
+	>
 		<h2 class="mt-2 text-2xl font-semibold">
 			{notFound ? '404 — page not found' : 'Something went wrong'}
 		</h2>
@@ -34,4 +42,4 @@
 			</a>
 		</p>
 	</Window>
-</div>
+</TilingGrid>

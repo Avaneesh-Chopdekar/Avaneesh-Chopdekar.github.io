@@ -95,7 +95,7 @@
 
 <h1 class="sr-only">About</h1>
 
-<TilingGrid class="grid gap-[var(--window-gap)] md:grid-cols-2">
+<TilingGrid>
 	<Window title="about" meta="workspace 4" id="about-main" dataTileId="about" draggable>
 		<p class="text-lg">{site.name} — {site.role}</p>
 		<p class="mt-3">

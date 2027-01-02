@@ -22,7 +22,7 @@
 <h1 class="sr-only">Case Studies</h1>
 
 {#if data.caseStudies.length === 0}
-	<TilingGrid class="grid gap-[var(--window-gap)]">
+	<TilingGrid>
 		<Window
 			title="case-studies"
 			meta="workspace 3"
@@ -35,7 +35,7 @@
 		</Window>
 	</TilingGrid>
 {:else}
-	<TilingGrid class="grid gap-[var(--window-gap)] md:grid-cols-2">
+	<TilingGrid>
 		{#each data.caseStudies as study, index (study.slug)}
 			<Window
 				title={study.title}

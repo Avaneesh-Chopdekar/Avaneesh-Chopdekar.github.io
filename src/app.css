@@ -91,6 +91,56 @@
 	:root {
 		--window-gap: 0.75rem;
 	}
+
+	/* On small screens let the document scroll naturally instead of trapping
+	   stacked windows inside a fixed-height viewport. */
+	html,
+	body {
+		height: auto;
+		overflow-x: hidden;
+		overflow-y: auto;
+	}
+}
+
+/* Hyprland-style adaptive tiling: every slot is filled, no blank space. */
+.tiling-grid {
+	display: grid;
+	gap: var(--window-gap);
+}
+
+@media (min-width: 768px) {
+	.tiling-grid {
+		height: 100%;
+		min-height: 0;
+	}
+
+	.tiling-grid[data-tiles='1'] {
+		grid-template-areas: 'all';
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: minmax(0, 1fr);
+	}
+
+	.tiling-grid[data-tiles='2'] {
+		grid-template-areas: 'left right';
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-rows: minmax(0, 1fr);
+	}
+
+	.tiling-grid[data-tiles='3'] {
+		grid-template-areas:
+			'slot0 slot2'
+			'slot1 slot2';
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-rows: repeat(2, minmax(0, 1fr));
+	}
+
+	.tiling-grid[data-tiles='4'] {
+		grid-template-areas:
+			'a b'
+			'c d';
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-rows: repeat(2, minmax(0, 1fr));
+	}
 }
 
 @theme inline {

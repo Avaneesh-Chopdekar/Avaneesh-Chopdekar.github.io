@@ -14,6 +14,15 @@
 	const tiling = new TilingState();
 	let isDesktop = $state(false);
 
+	// Default Hyprland-style slot areas by window count (desktop only).
+	const defaultAreas: Record<number, string[]> = {
+		1: ['all'],
+		2: ['left', 'right'],
+		3: ['slot0', 'slot1', 'slot2'],
+		4: ['a', 'b', 'c', 'd']
+	};
+	const slotAreas = $derived(areas.length > 0 ? areas : (defaultAreas[tiling.order.length] ?? []));
+
 	function attach(node: HTMLElement) {
 		tiling.attach(node);
 		const observer = new MutationObserver(() => tiling.sync());
@@ -34,13 +43,14 @@
 		const offset = tiling.dragOffset;
 		const active = tiling.activeTile;
 		const desktop = isDesktop;
+		const slots = slotAreas;
 
 		for (const element of tiling.elements()) {
 			const id = element.dataset.tileId;
 			if (!id) continue;
 			const rank = order.indexOf(id);
 			element.style.order = String(Math.max(0, rank));
-			element.style.gridArea = desktop ? (areas[rank] ?? '') : '';
+			element.style.gridArea = desktop ? (slots[rank] ?? '') : '';
 			element.classList.toggle('tile-active', active === id);
 			if (dragging === id) {
 				element.style.transform = `translate(${offset.x}px, ${offset.y}px)`;
@@ -64,7 +74,7 @@
 	onkeydown={tiling.onKeyDown}
 />
 
-<div class={className} {@attach attach}>
+<div class="tiling-grid {className}" data-tiles={tiling.order.length} {@attach attach}>
 	{@render children()}
 </div>
 

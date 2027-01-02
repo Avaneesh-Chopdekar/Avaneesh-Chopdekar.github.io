@@ -57,7 +57,7 @@
 <h1 class="sr-only">Projects</h1>
 
 {#if data.projects.length === 0}
-	<TilingGrid class="grid gap-[var(--window-gap)]">
+	<TilingGrid>
 		<Window
 			title="projects"
 			meta="workspace 2"
@@ -70,7 +70,7 @@
 		</Window>
 	</TilingGrid>
 {:else}
-	<TilingGrid class="grid gap-[var(--window-gap)] md:grid-cols-2">
+	<TilingGrid>
 		{#each data.projects as project, index (project.slug)}
 			<Window
 				title={project.title}

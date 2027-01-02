@@ -90,7 +90,7 @@
 	<svelte:element this={'script'} type="application/ld+json">{personJsonLd}</svelte:element>
 </svelte:head>
 
-<div class="flex h-dvh flex-col overflow-hidden bg-bg text-foreground">
+<div class="flex min-h-dvh flex-col bg-bg text-foreground md:h-dvh md:overflow-hidden">
 	<a
 		href="#main-content"
 		class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[var(--z-toast)] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:font-mono focus:text-accent-foreground"
@@ -103,10 +103,10 @@
 		bind:this={mainElement}
 		tabindex="-1"
 		aria-label="Page content"
-		class="w-full flex-1 overflow-y-auto px-3 pt-4 pb-24 sm:px-4 sm:pt-6"
+		class="w-full flex-1 px-3 pt-4 pb-24 sm:px-4 sm:pt-6 md:overflow-y-auto"
 	>
 		{#key page.url.pathname}
-			<div class="route-transition h-full" data-direction={transitionDirection}>
+			<div class="route-transition md:h-full" data-direction={transitionDirection}>
 				{@render children()}
 			</div>
 		{/key}

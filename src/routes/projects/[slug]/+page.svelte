@@ -4,6 +4,7 @@
 	import { formatContentDate } from '#lib/content/content.js';
 	import ContentBody from '#lib/components/content/ContentBody.svelte';
 	import ContentMedia from '#lib/components/content/ContentMedia.svelte';
+	import TilingGrid from '#lib/components/shell/TilingGrid.svelte';
 	import Window from '#lib/components/shell/Window.svelte';
 	import type { PageData } from './$types';
 
@@ -60,12 +61,14 @@
 	publishedTime={project.date}
 />
 
-<div class="grid gap-[var(--window-gap)]">
+<TilingGrid>
 	<Window
 		title={project.title}
 		meta={formatContentDate(project.date)}
 		id={`project-${project.slug}`}
 		headingLevel={1}
+		dataTileId={`project-${project.slug}`}
+		draggable
 	>
 		<p class="text-lg">{project.summary}</p>
 
@@ -185,4 +188,4 @@
 			</a>
 		</p>
 	</Window>
-</div>
+</TilingGrid>

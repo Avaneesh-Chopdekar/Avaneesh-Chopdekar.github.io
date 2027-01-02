@@ -23,7 +23,7 @@
 
 <h1 class="sr-only">Home — {site.name}</h1>
 
-<TilingGrid class="workspace" areas={['slot0', 'slot1', 'slot2']}>
+<TilingGrid>
 	<Window title="intro" meta="workspace 1" id="home-intro" dataTileId="intro" draggable>
 		<p>{site.name} — {site.role}.</p>
 		<p>
@@ -72,21 +72,3 @@
 		<Terminal {projects} {caseStudies} />
 	</Window>
 </TilingGrid>
-
-<style>
-	:global(.workspace) {
-		display: grid;
-		gap: var(--window-gap);
-		height: 100%;
-	}
-
-	@media (min-width: 768px) {
-		:global(.workspace) {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			grid-template-rows: auto minmax(0, 1fr);
-			grid-template-areas:
-				'slot0 slot2'
-				'slot1 slot2';
-		}
-	}
-</style>

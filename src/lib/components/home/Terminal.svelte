@@ -72,12 +72,18 @@
 		"    /__,--'    '--,__\\"
 	];
 
-	// Compact 3-line "AVANEESH" text ASCII for small screens.
-	const nameLogo = [
-		'▄▀▄ █ █ ▄▀▄ █▄█ ███ ███ ▄██ █ █',
-		'███ █ █ ███ ███ ██▀ ██▀ ▀▄▀ ███',
-		'▀ ▀ ▀▄▀ ▀ ▀ █ █ ███ ███ ██▄ █ █'
+	// Hollow 3-line "AVANEESH" outline ASCII for small screens.
+	const nameLetters: readonly [string, string, string][] = [
+		[' /\\ ', '/__\\', '/  \\'], // A
+		['\\  /', ' \\ /', '  \\/'], // V
+		[' /\\ ', '/__\\', '/  \\'], // A
+		['|\\ |', '| \\|', '|  \\'], // N
+		[' ___', '|___', '|___'], // E
+		[' ___', '|___', '|___'], // E
+		[' ___', '|___', '___|'], // S
+		['|  |', '|__|', '|  |'] // H
 	];
+	const nameLogo = [0, 1, 2].map((row) => nameLetters.map((letter) => letter[row]).join(' '));
 
 	const fallbackText = [
 		...nameLogo,
@@ -337,7 +343,7 @@
 			term = new TerminalCtor({
 				fontFamily:
 					"'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
-				fontSize: 13,
+				fontSize: window.innerWidth < 768 ? 11 : 13,
 				lineHeight: 1.25,
 				cursorBlink: true,
 				screenReaderMode: true,
