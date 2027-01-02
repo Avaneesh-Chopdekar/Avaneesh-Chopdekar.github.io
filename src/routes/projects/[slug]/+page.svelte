@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import Seo from '#lib/components/seo/Seo.svelte';
 	import { formatContentDate } from '#lib/content/content.js';
 	import ContentBody from '#lib/components/content/ContentBody.svelte';
 	import ContentMedia from '#lib/components/content/ContentMedia.svelte';
@@ -50,6 +51,14 @@
 		<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
 	</svg>
 {/snippet}
+
+<Seo
+	title="{project.title} — Projects — Avaneesh Chopdekar"
+	description={project.summary}
+	path="/projects/{project.slug}"
+	type="article"
+	publishedTime={project.date}
+/>
 
 <div class="grid gap-[var(--window-gap)]">
 	<Window

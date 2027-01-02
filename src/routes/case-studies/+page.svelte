@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import Seo from '#lib/components/seo/Seo.svelte';
 	import { formatContentDate } from '#lib/content/content.js';
 	import ContentMedia from '#lib/components/content/ContentMedia.svelte';
 	import Window from '#lib/components/shell/Window.svelte';
@@ -10,6 +11,12 @@
 	const chipClass =
 		'rounded-full border border-border bg-raised px-2 py-0.5 font-mono text-[11px] text-muted';
 </script>
+
+<Seo
+	title="Case Studies — Avaneesh Chopdekar"
+	description="Case studies by Avaneesh Chopdekar covering problem, constraints, options, decision, what broke, and result."
+	path="/case-studies"
+/>
 
 <h1 class="sr-only">Case Studies</h1>
 

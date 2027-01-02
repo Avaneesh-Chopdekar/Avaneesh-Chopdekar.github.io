@@ -1,9 +1,11 @@
 export const site = {
 	name: 'Avaneesh Chopdekar',
 	role: 'Full-stack developer',
-	// TODO: buy avaneeshc.in and confirm before SEO/production deploy.
+	// TODO: buy avaneeshc.in, connect it to GitHub Pages, then switch url to
+	// https://avaneeshc.in and regenerate static/og.png with the new hostname.
 	domain: 'avaneeshc.in',
-	url: 'https://avaneeshc.in',
+	url: 'https://avaneesh-chopdekar.github.io',
+	ogImage: '/og.png',
 	email: 'avaneeshchopdekar42@gmail.com',
 	links: {
 		github: 'https://github.com/Avaneesh-Chopdekar',

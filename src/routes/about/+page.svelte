@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/seo/Seo.svelte';
 	import { site, socialLinks } from '#lib/config/site.js';
 	import Window from '#lib/components/shell/Window.svelte';
 	import { toasts } from '#lib/stores/toasts.svelte.js';
@@ -84,6 +85,12 @@
 		<line x1="12" x2="12" y1="15" y2="3" />
 	</svg>
 {/snippet}
+
+<Seo
+	title="About & Contact — Avaneesh Chopdekar"
+	description="About Avaneesh Chopdekar, full-stack developer. Contact by email, GitHub, or LinkedIn and download the resume."
+	path="/about"
+/>
 
 <h1 class="sr-only">About</h1>
 

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex, nofollow" />
+		<title>404 — Page not found · Avaneesh Chopdekar</title>
+		<style>
+			:root {
+				--base: #1e1e2e;
+				--mantle: #181825;
+				--crust: #11111b;
+				--surface1: #45475a;
+				--text: #cdd6f4;
+				--subtext0: #a6adc8;
+				--mauve: #cba6f7;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				display: grid;
+				min-height: 100dvh;
+				margin: 0;
+				padding: 1.5rem;
+				place-items: center;
+				background: var(--base);
+				color: var(--text);
+				font-family:
+					'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+			}
+			.window {
+				width: min(36rem, 100%);
+				overflow: hidden;
+				border: 1px solid var(--surface1);
+				border-radius: 0.9rem;
+				background: var(--mantle);
+				box-shadow: 0 12px 32px rgb(0 0 0 / 45%);
+			}
+			.bar {
+				display: flex;
+				align-items: center;
+				gap: 0.5rem;
+				padding: 0.7rem 0.9rem;
+				border-bottom: 1px solid var(--surface1);
+				background: var(--crust);
+				color: var(--subtext0);
+				font-size: 0.8rem;
+			}
+			.dot {
+				width: 0.7rem;
+				height: 0.7rem;
+				border-radius: 999px;
+			}
+			.dot:nth-child(1) {
+				background: #f38ba8;
+			}
+			.dot:nth-child(2) {
+				background: #f9e2af;
+			}
+			.dot:nth-child(3) {
+				background: #a6e3a1;
+			}
+			.body {
+				padding: 2rem 1.5rem;
+			}
+			.code {
+				margin: 0;
+				color: var(--mauve);
+				font-size: clamp(3rem, 14vw, 5rem);
+				font-weight: 800;
+				line-height: 1;
+			}
+			h1 {
+				margin: 0.75rem 0 0.5rem;
+				font-size: 1.25rem;
+			}
+			p {
+				margin: 0;
+				color: var(--subtext0);
+				line-height: 1.6;
+			}
+			.actions {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.75rem;
+				margin-top: 1.5rem;
+			}
+			a {
+				display: inline-flex;
+				min-height: 44px;
+				align-items: center;
+				border-radius: 999px;
+				padding: 0 1.1rem;
+				font-size: 0.9rem;
+				text-decoration: none;
+			}
+			.primary {
+				background: var(--mauve);
+				color: var(--crust);
+				font-weight: 700;
+			}
+			.secondary {
+				border: 1px solid var(--surface1);
+				color: var(--text);
+			}
+			a:focus-visible {
+				outline: 2px solid var(--mauve);
+				outline-offset: 2px;
+			}
+		</style>
+	</head>
+	<body>
+		<main class="window">
+			<div class="bar">
+				<span class="dot" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span
+				><span class="dot" aria-hidden="true"></span>
+				<span style="margin-left: 0.5rem">error — 404</span>
+			</div>
+			<div class="body">
+				<p class="code">404</p>
+				<h1>Page not found</h1>
+				<p>The window you requested does not exist or may have moved.</p>
+				<nav class="actions" aria-label="Error page navigation">
+					<a class="primary" href="/">← Return home</a>
+					<a class="secondary" href="/projects">View projects</a>
+				</nav>
+			</div>
+		</main>
+	</body>
+</html>

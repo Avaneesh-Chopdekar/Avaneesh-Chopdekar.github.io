@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import Seo from '#lib/components/seo/Seo.svelte';
 	import { formatContentDate } from '#lib/content/content.js';
 	import ContentMedia from '#lib/components/content/ContentMedia.svelte';
 	import Window from '#lib/components/shell/Window.svelte';
@@ -45,6 +46,12 @@
 		<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
 	</svg>
 {/snippet}
+
+<Seo
+	title="Projects — Avaneesh Chopdekar"
+	description="Projects by Avaneesh Chopdekar: selected web and app work with live links, source code, technologies, and concepts."
+	path="/projects"
+/>
 
 <h1 class="sr-only">Projects</h1>
 

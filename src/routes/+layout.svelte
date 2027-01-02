@@ -13,6 +13,16 @@
 
 	let { children }: LayoutProps = $props();
 
+	const personJsonLd = JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'Person',
+		name: site.name,
+		jobTitle: site.role,
+		url: site.url,
+		email: `mailto:${site.email}`,
+		sameAs: [site.links.github, site.links.linkedin]
+	}).replace(/</g, '\\u003c');
+
 	type TransitionDirection = 'forward' | 'back' | 'fade';
 	let transitionDirection = $state<TransitionDirection>('fade');
 
@@ -62,8 +72,8 @@
 </script>
 
 <svelte:head>
-	<title>{site.name} — {site.role}</title>
 	<link rel="icon" href={favicon} />
+	<svelte:element this={'script'} type="application/ld+json">{personJsonLd}</svelte:element>
 </svelte:head>
 
 <div class="flex min-h-dvh flex-col bg-bg text-foreground">

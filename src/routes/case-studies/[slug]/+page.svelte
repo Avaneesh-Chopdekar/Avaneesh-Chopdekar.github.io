@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import Seo from '#lib/components/seo/Seo.svelte';
 	import { formatContentDate } from '#lib/content/content.js';
 	import ContentBody from '#lib/components/content/ContentBody.svelte';
 	import ContentMedia from '#lib/components/content/ContentMedia.svelte';
@@ -15,6 +16,14 @@
 		'rounded-full border border-border bg-raised px-2 py-0.5 font-mono text-[11px] text-muted';
 	const externalLinkClass = 'font-mono text-sm text-accent underline underline-offset-4';
 </script>
+
+<Seo
+	title="{study.title} — Case Studies — Avaneesh Chopdekar"
+	description={study.summary}
+	path="/case-studies/{study.slug}"
+	type="article"
+	publishedTime={study.date}
+/>
 
 <div class="grid gap-[var(--window-gap)]">
 	<Window
