@@ -80,71 +80,77 @@
 				draggable
 				style={`--window-delay: ${Math.min(index, 6) * 50}ms`}
 			>
-				<article class="group flex h-full flex-col gap-3">
-					<ContentMedia media={project.media} title={project.title} variant="list" />
+				<article
+					class="group flex h-full flex-col gap-3 md:grid md:grid-cols-2 md:items-center md:gap-6"
+				>
+					<div class="min-w-0">
+						<ContentMedia media={project.media} title={project.title} variant="list" />
+					</div>
 
-					<p>{project.summary}</p>
+					<div class="flex min-w-0 flex-col gap-3">
+						<p>{project.summary}</p>
 
-					{#if project.stack.length > 0}
-						<ul aria-label="Technologies" class="flex flex-wrap gap-1.5">
-							{#each project.stack as tech (tech)}
-								<li class={chipClass}>{tech}</li>
-							{/each}
-						</ul>
-					{/if}
+						{#if project.stack.length > 0}
+							<ul aria-label="Technologies" class="flex flex-wrap gap-1.5">
+								{#each project.stack as tech (tech)}
+									<li class={chipClass}>{tech}</li>
+								{/each}
+							</ul>
+						{/if}
 
-					{#if project.tags.length > 0}
-						<ul
-							aria-label="Concepts"
-							class="flex flex-wrap gap-x-2.5 gap-y-1 font-mono text-xs text-accent"
-						>
-							{#each project.tags as tag (tag)}
-								<li>#{tag}</li>
-							{/each}
-						</ul>
-					{/if}
-
-					<footer
-						class="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-3"
-					>
-						<time class="font-mono text-xs text-muted" datetime={project.date}>
-							{formatContentDate(project.date)}
-						</time>
-						<!-- eslint-disable svelte/no-navigation-without-resolve -- validated frontmatter URLs, not app routes -->
-						<span class="ml-auto flex items-center gap-1">
-							{#if project.github}
-								<a
-									href={project.github}
-									aria-label={`${project.title} on GitHub (opens in new tab)`}
-									target="_blank"
-									rel="noreferrer noopener"
-									class="inline-flex h-11 items-center gap-1.5 rounded-full px-2 font-mono text-sm text-muted hover:text-foreground"
-								>
-									{@render githubIcon()}
-									<span aria-hidden="true" class="hidden min-[420px]:inline">GitHub</span>
-								</a>
-							{/if}
-							{#if project.liveUrl}
-								<a
-									href={project.liveUrl}
-									aria-label={`${project.title} live site (opens in new tab)`}
-									target="_blank"
-									rel="noreferrer noopener"
-									class="inline-flex h-11 items-center gap-1.5 rounded-full px-2 font-mono text-sm text-accent hover:text-foreground"
-								>
-									{@render externalIcon()}
-									<span aria-hidden="true" class="hidden min-[420px]:inline">Live</span>
-								</a>
-							{/if}
-							<a
-								href={resolve('/projects/[slug]', { slug: project.slug })}
-								class="inline-flex h-11 items-center rounded-full px-2 font-mono text-sm text-accent underline underline-offset-4"
+						{#if project.tags.length > 0}
+							<ul
+								aria-label="Concepts"
+								class="flex flex-wrap gap-x-2.5 gap-y-1 font-mono text-xs text-accent"
 							>
-								Open project <span aria-hidden="true" class="ml-1">→</span>
-							</a>
-						</span>
-						<!-- eslint-enable svelte/no-navigation-without-resolve -->
-					</footer>
+								{#each project.tags as tag (tag)}
+									<li>#{tag}</li>
+								{/each}
+							</ul>
+						{/if}
+
+						<footer
+							class="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-3"
+						>
+							<time class="font-mono text-xs text-muted" datetime={project.date}>
+								{formatContentDate(project.date)}
+							</time>
+							<!-- eslint-disable svelte/no-navigation-without-resolve -- validated frontmatter URLs, not app routes -->
+							<span class="ml-auto flex items-center gap-1">
+								{#if project.github}
+									<a
+										href={project.github}
+										aria-label={`${project.title} on GitHub (opens in new tab)`}
+										target="_blank"
+										rel="noreferrer noopener"
+										class="inline-flex h-11 items-center gap-1.5 rounded-full px-2 font-mono text-sm text-muted hover:text-foreground"
+									>
+										{@render githubIcon()}
+										<span aria-hidden="true" class="hidden min-[420px]:inline">GitHub</span>
+									</a>
+								{/if}
+								{#if project.liveUrl}
+									<a
+										href={project.liveUrl}
+										aria-label={`${project.title} live site (opens in new tab)`}
+										target="_blank"
+										rel="noreferrer noopener"
+										class="inline-flex h-11 items-center gap-1.5 rounded-full px-2 font-mono text-sm text-accent hover:text-foreground"
+									>
+										{@render externalIcon()}
+										<span aria-hidden="true" class="hidden min-[420px]:inline">Live</span>
+									</a>
+								{/if}
+								<a
+									href={resolve('/projects/[slug]', { slug: project.slug })}
+									class="inline-flex h-11 items-center rounded-full px-2 font-mono text-sm text-accent underline underline-offset-4"
+								>
+									Open project <span aria-hidden="true" class="ml-1">→</span>
+								</a>
+							</span>
+							<!-- eslint-enable svelte/no-navigation-without-resolve -->
+						</footer>
+					</div>
 				</article>
 			</Window>
 		{/each}

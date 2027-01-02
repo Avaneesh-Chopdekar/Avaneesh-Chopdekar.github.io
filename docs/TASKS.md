@@ -28,4 +28,5 @@
 - [x] Desktop shell: full-viewport tiling, drag/keyboard window swapping, Arch ASCII fastfetch, shortcuts help
 - [x] Shared tiling across pages, mobile AVANEESH ASCII, button-styled intro links
 - [x] Adaptive Hyprland tiling across all pages, mobile document scroll, hollow AVANEESH ASCII
+- [x] Work window side-by-side sections and 50/50 media/text split on single cards
 - [ ] Real content in, no TODOs left, production deploy

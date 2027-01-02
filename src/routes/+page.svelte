@@ -48,18 +48,20 @@
 		</footer>
 	</Window>
 	<Window title="work" meta="workspace 2" id="home-work" dataTileId="work" draggable>
-		<section aria-labelledby="home-work-projects">
-			<h3 id="home-work-projects" class="font-mono text-xs text-muted uppercase">
-				Projects ({projects.length})
-			</h3>
-			<ProjectsCarousel {projects} />
-		</section>
-		<section aria-labelledby="home-work-cases" class="mt-4 border-t border-border pt-4">
-			<h3 id="home-work-cases" class="font-mono text-xs text-muted uppercase">
-				Case studies ({caseStudies.length})
-			</h3>
-			<CaseStudiesCarousel {caseStudies} />
-		</section>
+		<div class="work-sections">
+			<section aria-labelledby="home-work-projects">
+				<h3 id="home-work-projects" class="font-mono text-xs text-muted uppercase">
+					Projects ({projects.length})
+				</h3>
+				<ProjectsCarousel {projects} />
+			</section>
+			<section aria-labelledby="home-work-cases">
+				<h3 id="home-work-cases" class="font-mono text-xs text-muted uppercase">
+					Case studies ({caseStudies.length})
+				</h3>
+				<CaseStudiesCarousel {caseStudies} />
+			</section>
+		</div>
 	</Window>
 	<Window
 		title="terminal"
@@ -72,3 +74,30 @@
 		<Terminal {projects} {caseStudies} />
 	</Window>
 </TilingGrid>
+
+<style>
+	.work-sections {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.work-sections > section + section {
+		margin-top: 1rem;
+		border-top: 1px solid var(--border);
+		padding-top: 1rem;
+	}
+
+	@media (min-width: 768px) {
+		.work-sections {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.work-sections > section + section {
+			margin-top: 0;
+			border-top: none;
+			border-left: 1px solid var(--border);
+			padding-top: 0;
+			padding-left: 1rem;
+		}
+	}
+</style>

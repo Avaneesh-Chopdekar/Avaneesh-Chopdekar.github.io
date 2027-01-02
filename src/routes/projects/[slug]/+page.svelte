@@ -70,122 +70,147 @@
 		dataTileId={`project-${project.slug}`}
 		draggable
 	>
-		<p class="text-lg">{project.summary}</p>
-
-		<div class="mt-4">
-			<ContentMedia media={project.media} title={project.title} variant="detail" />
-		</div>
-
-		{#if project.liveUrl || project.github}
-			<!-- eslint-disable svelte/no-navigation-without-resolve -- validated frontmatter URLs, not app routes -->
-			<div class="mt-4 flex flex-wrap gap-2">
-				{#if project.liveUrl}
-					<a
-						href={project.liveUrl}
-						target="_blank"
-						rel="noreferrer noopener"
-						class="inline-flex h-11 items-center gap-1.5 rounded-full bg-accent px-4 font-mono text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90"
-					>
-						Live site {@render externalIcon()}
-						<span class="sr-only">(opens in new tab)</span>
-					</a>
-				{/if}
-				{#if project.github}
-					<a
-						href={project.github}
-						target="_blank"
-						rel="noreferrer noopener"
-						class="inline-flex h-11 items-center gap-1.5 rounded-full border border-border px-4 font-mono text-sm text-foreground hover:border-accent"
-					>
-						{@render githubIcon()} GitHub
-						<span class="sr-only">(opens in new tab)</span>
-					</a>
-				{/if}
+		<div class="detail-split">
+			<div class="detail-media">
+				<ContentMedia media={project.media} title={project.title} variant="detail" />
 			</div>
-			<!-- eslint-enable svelte/no-navigation-without-resolve -->
-		{/if}
+			<div class="detail-content">
+				<p class="text-lg">{project.summary}</p>
 
-		<dl class="mt-4 grid gap-3 sm:grid-cols-[8rem_1fr]">
-			<div class="flex gap-2 sm:contents">
-				<dt class="font-mono text-xs text-muted uppercase">Date</dt>
-				<dd>
-					<time datetime={project.date}>{formatContentDate(project.date)}</time>
-				</dd>
+				{#if project.liveUrl || project.github}
+					<!-- eslint-disable svelte/no-navigation-without-resolve -- validated frontmatter URLs, not app routes -->
+					<div class="mt-4 flex flex-wrap gap-2">
+						{#if project.liveUrl}
+							<a
+								href={project.liveUrl}
+								target="_blank"
+								rel="noreferrer noopener"
+								class="inline-flex h-11 items-center gap-1.5 rounded-full bg-accent px-4 font-mono text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90"
+							>
+								Live site {@render externalIcon()}
+								<span class="sr-only">(opens in new tab)</span>
+							</a>
+						{/if}
+						{#if project.github}
+							<a
+								href={project.github}
+								target="_blank"
+								rel="noreferrer noopener"
+								class="inline-flex h-11 items-center gap-1.5 rounded-full border border-border px-4 font-mono text-sm text-foreground hover:border-accent"
+							>
+								{@render githubIcon()} GitHub
+								<span class="sr-only">(opens in new tab)</span>
+							</a>
+						{/if}
+					</div>
+					<!-- eslint-enable svelte/no-navigation-without-resolve -->
+				{/if}
+
+				<dl class="mt-4 grid gap-3 sm:grid-cols-[8rem_1fr]">
+					<div class="flex gap-2 sm:contents">
+						<dt class="font-mono text-xs text-muted uppercase">Date</dt>
+						<dd>
+							<time datetime={project.date}>{formatContentDate(project.date)}</time>
+						</dd>
+					</div>
+					{#if project.role}
+						<div class="flex gap-2 sm:contents">
+							<dt class="font-mono text-xs text-muted uppercase">Role</dt>
+							<dd>{project.role}</dd>
+						</div>
+					{/if}
+					{#if project.stack.length > 0}
+						<div class="flex gap-2 sm:contents">
+							<dt class="font-mono text-xs text-muted uppercase">Technologies</dt>
+							<dd>
+								<ul aria-label="Technologies" class="flex flex-wrap gap-1.5">
+									{#each project.stack as tech (tech)}
+										<li class={chipClass}>{tech}</li>
+									{/each}
+								</ul>
+							</dd>
+						</div>
+					{/if}
+					{#if project.tags.length > 0}
+						<div class="flex gap-2 sm:contents">
+							<dt class="font-mono text-xs text-muted uppercase">Concepts</dt>
+							<dd>
+								<ul
+									aria-label="Concepts"
+									class="flex flex-wrap gap-x-2.5 gap-y-1 font-mono text-sm text-accent"
+								>
+									{#each project.tags as tag (tag)}
+										<li>#{tag}</li>
+									{/each}
+								</ul>
+							</dd>
+						</div>
+					{/if}
+					{#if project.links.length > 0}
+						<div class="flex gap-2 sm:contents">
+							<dt class="font-mono text-xs text-muted uppercase">Links</dt>
+							<dd>
+								<!-- eslint-disable svelte/no-navigation-without-resolve -- validated frontmatter URLs, not app routes -->
+								<ul class="flex flex-wrap gap-x-4 gap-y-1">
+									{#each project.links as link (link.href)}
+										<li>
+											{#if link.href.startsWith('http')}
+												<a
+													href={link.href}
+													target="_blank"
+													rel="noreferrer noopener"
+													class={externalLinkClass}
+												>
+													{link.label} <span aria-hidden="true">↗</span>
+													<span class="sr-only">(opens in new tab)</span>
+												</a>
+											{:else}
+												<a href={link.href} class={externalLinkClass}>{link.label}</a>
+											{/if}
+										</li>
+									{/each}
+								</ul>
+								<!-- eslint-enable svelte/no-navigation-without-resolve -->
+							</dd>
+						</div>
+					{/if}
+				</dl>
+
+				<div class="mt-6 border-t border-border pt-4">
+					<ContentBody component={Content} />
+				</div>
+
+				<p class="mt-6">
+					<a
+						href={resolve('/projects')}
+						class="inline-flex h-11 items-center font-mono text-sm text-accent underline underline-offset-4"
+					>
+						<span aria-hidden="true" class="mr-1">←</span> All projects
+					</a>
+				</p>
 			</div>
-			{#if project.role}
-				<div class="flex gap-2 sm:contents">
-					<dt class="font-mono text-xs text-muted uppercase">Role</dt>
-					<dd>{project.role}</dd>
-				</div>
-			{/if}
-			{#if project.stack.length > 0}
-				<div class="flex gap-2 sm:contents">
-					<dt class="font-mono text-xs text-muted uppercase">Technologies</dt>
-					<dd>
-						<ul aria-label="Technologies" class="flex flex-wrap gap-1.5">
-							{#each project.stack as tech (tech)}
-								<li class={chipClass}>{tech}</li>
-							{/each}
-						</ul>
-					</dd>
-				</div>
-			{/if}
-			{#if project.tags.length > 0}
-				<div class="flex gap-2 sm:contents">
-					<dt class="font-mono text-xs text-muted uppercase">Concepts</dt>
-					<dd>
-						<ul
-							aria-label="Concepts"
-							class="flex flex-wrap gap-x-2.5 gap-y-1 font-mono text-sm text-accent"
-						>
-							{#each project.tags as tag (tag)}
-								<li>#{tag}</li>
-							{/each}
-						</ul>
-					</dd>
-				</div>
-			{/if}
-			{#if project.links.length > 0}
-				<div class="flex gap-2 sm:contents">
-					<dt class="font-mono text-xs text-muted uppercase">Links</dt>
-					<dd>
-						<!-- eslint-disable svelte/no-navigation-without-resolve -- validated frontmatter URLs, not app routes -->
-						<ul class="flex flex-wrap gap-x-4 gap-y-1">
-							{#each project.links as link (link.href)}
-								<li>
-									{#if link.href.startsWith('http')}
-										<a
-											href={link.href}
-											target="_blank"
-											rel="noreferrer noopener"
-											class={externalLinkClass}
-										>
-											{link.label} <span aria-hidden="true">↗</span>
-											<span class="sr-only">(opens in new tab)</span>
-										</a>
-									{:else}
-										<a href={link.href} class={externalLinkClass}>{link.label}</a>
-									{/if}
-								</li>
-							{/each}
-						</ul>
-						<!-- eslint-enable svelte/no-navigation-without-resolve -->
-					</dd>
-				</div>
-			{/if}
-		</dl>
-
-		<div class="mt-6 border-t border-border pt-4">
-			<ContentBody component={Content} />
 		</div>
-
-		<p class="mt-6">
-			<a
-				href={resolve('/projects')}
-				class="inline-flex h-11 items-center font-mono text-sm text-accent underline underline-offset-4"
-			>
-				<span aria-hidden="true" class="mr-1">←</span> All projects
-			</a>
-		</p>
 	</Window>
 </TilingGrid>
+
+<style>
+	.detail-split {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+	}
+
+	@media (min-width: 768px) {
+		.detail-split {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 2rem;
+			align-items: start;
+		}
+
+		.detail-media {
+			position: sticky;
+			top: 0;
+		}
+	}
+</style>

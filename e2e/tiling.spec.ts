@@ -118,3 +118,34 @@ test('projects and case-studies pages have draggable window tiles', async ({ pag
 		expect(await page.locator('[data-drag-handle]').count()).toBeGreaterThan(0);
 	}
 });
+
+test('home work window shows projects and case studies without clipping', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/');
+
+	const work = page.getByRole('region', { name: 'work' });
+	await expect(work.getByRole('heading', { name: 'Projects (1)' })).toBeVisible();
+	await expect(work.getByRole('heading', { name: 'Case studies (1)' })).toBeVisible();
+
+	const link = work.getByRole('link', { name: 'Open case study' });
+	await expect(link).toBeVisible();
+	const body = await work.locator('.window__body').boundingBox();
+	const box = await link.boundingBox();
+	expect(body && box).toBeTruthy();
+	expect(box!.y + box!.height).toBeLessThanOrEqual(body!.y + body!.height + 1);
+});
+
+test('single cards split preview media and text side by side', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.setViewportSize({ width: 1440, height: 900 });
+
+	for (const path of ['/projects', '/case-studies']) {
+		await page.goto(path);
+		const media = await page.locator('article .aspect-video').first().boundingBox();
+		const summary = await page.locator('article p').first().boundingBox();
+		expect(media && summary).toBeTruthy();
+		expect(media!.x + media!.width).toBeLessThanOrEqual(summary!.x);
+		expect(Math.abs(media!.y - summary!.y)).toBeLessThan(media!.height);
+	}
+});

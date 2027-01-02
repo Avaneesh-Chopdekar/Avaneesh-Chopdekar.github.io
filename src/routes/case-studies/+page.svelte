@@ -45,30 +45,37 @@
 				draggable
 				style={`--window-delay: ${Math.min(index, 6) * 50}ms`}
 			>
-				<article class="group flex h-full flex-col gap-3">
-					<ContentMedia media={study.media} title={study.title} variant="list" />
-					<p>{study.summary}</p>
-					<p class="font-mono text-xs text-muted">
-						<span class="uppercase">Role</span> — {study.role}
-					</p>
-					{#if study.stack.length > 0}
-						<ul aria-label="Technologies" class="flex flex-wrap gap-1.5">
-							{#each study.stack as tech (tech)}
-								<li class={chipClass}>{tech}</li>
-							{/each}
-						</ul>
-					{/if}
-					<footer class="mt-auto flex flex-wrap items-center gap-x-3 border-t border-border pt-3">
-						<time class="font-mono text-xs text-muted" datetime={study.date}>
-							{formatContentDate(study.date)}
-						</time>
-						<a
-							href={resolve('/case-studies/[slug]', { slug: study.slug })}
-							class="ml-auto inline-flex h-11 items-center rounded-full px-2 font-mono text-sm text-accent underline underline-offset-4"
-						>
-							Open case study <span aria-hidden="true" class="ml-1">→</span>
-						</a>
-					</footer>
+				<article
+					class="group flex h-full flex-col gap-3 md:grid md:grid-cols-2 md:items-center md:gap-6"
+				>
+					<div class="min-w-0">
+						<ContentMedia media={study.media} title={study.title} variant="list" />
+					</div>
+
+					<div class="flex min-w-0 flex-col gap-3">
+						<p>{study.summary}</p>
+						<p class="font-mono text-xs text-muted">
+							<span class="uppercase">Role</span> — {study.role}
+						</p>
+						{#if study.stack.length > 0}
+							<ul aria-label="Technologies" class="flex flex-wrap gap-1.5">
+								{#each study.stack as tech (tech)}
+									<li class={chipClass}>{tech}</li>
+								{/each}
+							</ul>
+						{/if}
+						<footer class="mt-auto flex flex-wrap items-center gap-x-3 border-t border-border pt-3">
+							<time class="font-mono text-xs text-muted" datetime={study.date}>
+								{formatContentDate(study.date)}
+							</time>
+							<a
+								href={resolve('/case-studies/[slug]', { slug: study.slug })}
+								class="ml-auto inline-flex h-11 items-center rounded-full px-2 font-mono text-sm text-accent underline underline-offset-4"
+							>
+								Open case study <span aria-hidden="true" class="ml-1">→</span>
+							</a>
+						</footer>
+					</div>
 				</article>
 			</Window>
 		{/each}

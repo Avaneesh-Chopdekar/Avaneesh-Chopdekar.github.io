@@ -137,13 +137,15 @@
 	.window__body {
 		flex: 1;
 		min-width: 0;
+		min-height: 0;
 		padding: 1rem;
 		overflow-wrap: anywhere;
+		overflow-y: auto;
 	}
 
 	.window__body--flush {
-		min-height: 0;
 		padding: 0;
+		overflow: hidden;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
