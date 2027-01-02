@@ -23,4 +23,5 @@
 - [x] SEO items from the spec
 - [x] Accessibility and performance review
 - [x] Testing: unit, integration, e2e
+- [x] Homepage: Hyprland-style tiling workspace (intro window, projects/case-studies carousels, interactive terminal with xterm)
 - [ ] Real content in, no TODOs left, production deploy
