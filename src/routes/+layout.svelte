@@ -7,6 +7,7 @@
 	import Dock from '#lib/components/shell/Dock.svelte';
 	import Toasts from '#lib/components/shell/Toasts.svelte';
 	import Waybar from '#lib/components/shell/Waybar.svelte';
+	import Shortcuts from '#lib/components/shell/Shortcuts.svelte';
 	import { getActiveWorkspace, site, workspaces } from '#lib/config/site.js';
 	import { onMount } from 'svelte';
 	import type { LayoutProps } from './$types';
@@ -89,7 +90,7 @@
 	<svelte:element this={'script'} type="application/ld+json">{personJsonLd}</svelte:element>
 </svelte:head>
 
-<div class="flex min-h-dvh flex-col bg-bg text-foreground">
+<div class="flex h-dvh flex-col overflow-hidden bg-bg text-foreground">
 	<a
 		href="#main-content"
 		class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[var(--z-toast)] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:font-mono focus:text-accent-foreground"
@@ -102,15 +103,16 @@
 		bind:this={mainElement}
 		tabindex="-1"
 		aria-label="Page content"
-		class="mx-auto w-full max-w-6xl flex-1 px-3 pt-4 pb-24 sm:px-4 sm:pt-6"
+		class="w-full flex-1 overflow-y-auto px-3 pt-4 pb-24 sm:px-4 sm:pt-6"
 	>
 		{#key page.url.pathname}
-			<div class="route-transition" data-direction={transitionDirection}>
+			<div class="route-transition h-full" data-direction={transitionDirection}>
 				{@render children()}
 			</div>
 		{/key}
 	</main>
 	<Dock />
+	<Shortcuts />
 	<Toasts />
 </div>
 

@@ -10,6 +10,10 @@
 		headingLevel?: 1 | 2;
 		/** Remove body padding so a child can fill the entire window. */
 		flush?: boolean;
+		/** Mark the title bar as a drag-to-swap handle. */
+		draggable?: boolean;
+		/** Identifier used by the tiling workspace for drag/keyboard swaps. */
+		dataTileId?: string;
 		children: Snippet;
 	};
 
@@ -21,6 +25,8 @@
 		style: styleProp = '',
 		headingLevel = 2,
 		flush = false,
+		draggable = false,
+		dataTileId,
 		children
 	}: Props = $props();
 
@@ -28,8 +34,17 @@
 	const headingTag = $derived(headingLevel === 1 ? 'h1' : 'h2');
 </script>
 
-<section class="window {className}" style={styleProp} aria-labelledby={headingId}>
-	<header class="window__bar">
+<section
+	class="window {className}"
+	style={styleProp}
+	aria-labelledby={headingId}
+	data-tile-id={dataTileId}
+>
+	<header
+		class="window__bar {draggable ? 'window__bar--drag' : ''}"
+		data-drag-handle={draggable ? '' : undefined}
+		title={draggable ? 'Drag to swap with another window' : undefined}
+	>
 		<span class="window__mark" aria-hidden="true"></span>
 		<svelte:element this={headingTag} id={headingId} class="window__title">{title}</svelte:element>
 		{#if meta}
@@ -81,6 +96,16 @@
 		border-bottom: 1px solid var(--border);
 		background: var(--bg-bar);
 		font-family: var(--font-display);
+	}
+
+	.window__bar--drag {
+		cursor: grab;
+		touch-action: none;
+		user-select: none;
+	}
+
+	.window__bar--drag:active {
+		cursor: grabbing;
 	}
 
 	.window__mark {

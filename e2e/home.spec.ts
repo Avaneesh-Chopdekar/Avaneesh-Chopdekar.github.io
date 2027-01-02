@@ -28,6 +28,7 @@ test('terminal boots with fastfetch info and responds to commands', async ({ pag
 	const screen = terminal.locator('.xterm-rows');
 
 	await expect(screen).toContainText('guest@portfolio:~$');
+	await expect(screen).toContainText('__,--');
 	await expect(screen).toContainText('Catppuccin Mocha');
 	await expect(screen).toContainText('Resolution');
 
@@ -108,4 +109,84 @@ test('tiled windows form a two-column grid on desktop and stack on mobile', asyn
 	expect(Math.abs(stackedWork!.x - stackedIntro!.x)).toBeLessThan(4);
 	expect(stackedWork!.y).toBeGreaterThan(stackedIntro!.y);
 	expect(stackedTerminal!.y).toBeGreaterThan(stackedWork!.y);
+});
+
+test('body never scrolls and the workspace fills the viewport width', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/');
+
+	const info = await page.evaluate(() => ({
+		bodyOverflow: getComputedStyle(document.body).overflow,
+		htmlOverflow: getComputedStyle(document.documentElement).overflow,
+		bodyScrollHeight: document.body.scrollHeight,
+		innerHeight: window.innerHeight,
+		gridLeft: document.querySelector('[data-tile-id]')?.getBoundingClientRect().left ?? 0,
+		gridRight: [...document.querySelectorAll('[data-tile-id]')].reduce(
+			(max, el) => Math.max(max, el.getBoundingClientRect().right),
+			0
+		),
+		innerWidth: window.innerWidth
+	}));
+
+	expect(info.bodyOverflow).toBe('hidden');
+	expect(info.htmlOverflow).toBe('hidden');
+	expect(info.bodyScrollHeight).toBeLessThanOrEqual(info.innerHeight + 1);
+	expect(info.gridLeft).toBeLessThan(24);
+	expect(info.innerWidth - info.gridRight).toBeLessThan(24);
+});
+
+test('dragging a window title bar swaps it with the window to the right', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/');
+
+	const intro = page.getByRole('region', { name: 'intro' });
+	const terminal = page.getByRole('region', { name: 'terminal' });
+	const beforeIntro = await intro.boundingBox();
+	const beforeTerminal = await terminal.boundingBox();
+	expect(beforeIntro && beforeTerminal).toBeTruthy();
+
+	const bar = await intro.locator('[data-drag-handle]').boundingBox();
+	expect(bar).toBeTruthy();
+	await page.mouse.move(bar!.x + bar!.width / 2, bar!.y + bar!.height / 2);
+	await page.mouse.down();
+	await page.mouse.move(bar!.x + bar!.width / 2 + 220, bar!.y + bar!.height / 2, { steps: 8 });
+	await page.mouse.up();
+
+	const afterIntro = await intro.boundingBox();
+	const afterTerminal = await terminal.boundingBox();
+	expect(afterIntro!.x).toBeCloseTo(beforeTerminal!.x, 0);
+	expect(afterTerminal!.x).toBeCloseTo(beforeIntro!.x, 0);
+});
+
+test('Super/Meta + arrow swaps the focused window', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/');
+
+	const intro = page.getByRole('region', { name: 'intro' });
+	const terminal = page.getByRole('region', { name: 'terminal' });
+	const beforeIntro = await intro.boundingBox();
+	const beforeTerminal = await terminal.boundingBox();
+	expect(beforeIntro && beforeTerminal).toBeTruthy();
+
+	await intro.locator('a').first().focus();
+	await page.keyboard.press('Meta+ArrowRight');
+
+	const afterIntro = await intro.boundingBox();
+	expect(afterIntro!.x).toBeCloseTo(beforeTerminal!.x, 0);
+});
+
+test('shortcuts button opens and closes the shortcuts dialog', async ({ page }) => {
+	await page.goto('/');
+
+	await page.getByRole('button', { name: 'Keyboard shortcuts' }).click();
+	const dialog = page.getByRole('dialog', { name: 'Shortcuts' });
+	await expect(dialog).toBeVisible();
+	await expect(dialog).toContainText('Swap focused window');
+	await expect(dialog).toContainText('Drag a window title bar');
+
+	await page.keyboard.press('Escape');
+	await expect(dialog).toBeHidden();
 });

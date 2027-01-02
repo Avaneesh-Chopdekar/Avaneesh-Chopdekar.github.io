@@ -59,13 +59,27 @@
 		brightWhite: '#f5e0dc'
 	};
 
+	// Arch Linux ASCII art from https://wiki.archlinux.org/title/ASCII_art
+	const archLogo = [
+		'            /\\',
+		'           /  \\',
+		'          /    \\',
+		'         _\\     \\',
+		'        /        \\',
+		'       /          \\',
+		'      /     __   \\_\\',
+		'     /     /  \\     \\',
+		"    /__,--'    '--,__\\"
+	];
+
 	const fallbackText = [
-		'   ▄▄▄▄▄    guest@portfolio',
-		'  ██   ██   ──────────────────────',
-		'  ███████   Theme: Catppuccin Mocha',
-		'  ██   ██   Shell: portfolio-sh',
-		'  ██   ██   Type "help" for commands.',
-		'            guest@portfolio:~$ '
+		...archLogo,
+		'',
+		'guest@portfolio',
+		'──────────────────',
+		'Theme: Catppuccin Mocha',
+		'Shell: portfolio-sh',
+		'guest@portfolio:~$ '
 	].join('\n');
 
 	function write(...lines: string[]) {
@@ -85,37 +99,24 @@
 		return `${seconds}s`;
 	}
 
-	// Platform ASCII logos, chosen from browser platform/user-agent hints.
-	const logos = {
-		windows: [' ████ ████', ' ████ ████', '          ', ' ████ ████', ' ████ ████'],
-		macos: ['    ▄▄    ', '  ▄████▄  ', ' ██▀  ▀█▀ ', '  ▀████▀  ', '   ▀▀▀▀   '],
-		linux: ['   ▄██▄   ', '  ██● ●██ ', '  ██  ██  ', '   ▀██▀   ', '  ▄█▀▀█▄  '],
-		android: ['  │  │    ', ' ▄██████▄ ', ' ██●  ●██ ', ' ████████ ', '  ▀████▀  '],
-		ios: ['  ┌────┐  ', '  │    │  ', '  │ ●● │  ', '  │  ○ │  ', '  └────┘  '],
-		web: ['  ▄▄▄▄▄▄  ', ' ▄██████▄ ', ' ██ ▄▄ ██ ', ' ▀██████▀ ', '  ▀▀▀▀▀▀  ']
-	} as const;
-
-	function detectPlatform(): { label: string; logo: readonly string[] } {
+	function platformLabel() {
 		const nav = navigator as Navigator & { userAgentData?: { platform?: string } };
 		const raw =
 			`${nav.userAgentData?.platform ?? ''} ${navigator.platform ?? ''} ${navigator.userAgent ?? ''}`.toLowerCase();
-		if (/iphone|ipad|ipod|ios/.test(raw)) return { label: 'iOS', logo: logos.ios };
-		if (/android/.test(raw)) return { label: 'Android', logo: logos.android };
-		if (/win/.test(raw)) return { label: 'Windows', logo: logos.windows };
-		if (/mac/.test(raw)) return { label: 'macOS', logo: logos.macos };
-		if (/linux|x11|ubuntu|fedora|arch|debian/.test(raw)) {
-			return { label: 'Linux', logo: logos.linux };
-		}
-		return { label: 'Web', logo: logos.web };
+		if (/iphone|ipad|ipod|ios/.test(raw)) return 'iOS';
+		if (/android/.test(raw)) return 'Android';
+		if (/win/.test(raw)) return 'Windows';
+		if (/mac/.test(raw)) return 'macOS';
+		if (/linux|x11|ubuntu|fedora|arch|debian/.test(raw)) return 'Linux';
+		return 'Web';
 	}
 
 	function fastfetch() {
-		const { label, logo } = detectPlatform();
-		const narrow = (term?.cols ?? 80) < 52;
+		const narrow = (term?.cols ?? 80) < 74;
 		const info: [string, string][] = [
 			['', `${c.mauve}guest@portfolio${c.reset}`],
 			['', `${c.dim}${'─'.repeat(narrow ? 14 : 23)}${c.reset}`],
-			['OS', label],
+			['OS', platformLabel()],
 			['Host', location.host],
 			['Theme', 'Catppuccin Mocha'],
 			['Shell', narrow ? 'portfolio-sh' : 'portfolio-sh 1.0'],
@@ -133,14 +134,14 @@
 					][]))
 		];
 		if (narrow) {
-			for (const line of logo) write(`${c.mauve}${line}${c.reset}`);
+			for (const line of archLogo) write(`${c.mauve}${line}${c.reset}`);
 			write('');
 			for (const [key, value] of info) {
 				write(key ? `${c.blue}${key.padEnd(13)}${c.reset}${value}` : value);
 			}
 		} else {
-			for (let i = 0; i < Math.max(logo.length, info.length); i++) {
-				const left = `${c.mauve}${(logo[i] ?? '').padEnd(12)}${c.reset}`;
+			for (let i = 0; i < Math.max(archLogo.length, info.length); i++) {
+				const left = `${c.mauve}${(archLogo[i] ?? '').padEnd(23)}${c.reset}`;
 				const [key, value] = info[i] ?? ['', ''];
 				const right = key ? `${c.blue}${key.padEnd(11)}${c.reset}${value}` : value;
 				write(`${left}${right}`);
