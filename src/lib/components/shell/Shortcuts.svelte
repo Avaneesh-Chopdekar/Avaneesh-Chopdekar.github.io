@@ -84,8 +84,8 @@
 		border-radius: var(--window-radius);
 		background: color-mix(in srgb, var(--bg-window) 72%, transparent);
 		box-shadow: var(--window-shadow);
-		backdrop-filter: blur(18px) saturate(1.15);
 		-webkit-backdrop-filter: blur(18px) saturate(1.15);
+		backdrop-filter: blur(18px) saturate(1.15);
 		animation: dialog-in var(--motion-window) var(--ease-window);
 	}
 

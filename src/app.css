@@ -202,8 +202,13 @@
 		overflow: hidden;
 	}
 
-	body {
+	html {
 		background-color: var(--bg);
+	}
+
+	body {
+		background: transparent;
+		isolation: isolate;
 		color: var(--text-primary);
 		font-family: var(--font-body);
 		line-height: 1.5;

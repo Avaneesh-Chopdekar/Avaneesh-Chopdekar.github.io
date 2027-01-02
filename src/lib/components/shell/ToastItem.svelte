@@ -125,8 +125,8 @@
 		border-radius: 0.9rem;
 		background: color-mix(in srgb, var(--bg-bar) 58%, transparent);
 		box-shadow: var(--window-shadow);
-		backdrop-filter: blur(16px) saturate(1.15);
 		-webkit-backdrop-filter: blur(16px) saturate(1.15);
+		backdrop-filter: blur(16px) saturate(1.15);
 		animation: toast-in 200ms var(--ease-window) both;
 	}
 
